@@ -295,7 +295,7 @@
         .chapter-particle { position: absolute; background: rgba(255, 182, 193, 0.4); box-shadow: 0 0 10px rgba(255, 154, 158, 0.3); border-radius: 50%; animation: floatUp linear infinite; }
         @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
 
-        .chapter-intro { position: relative; width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; text-align: center; padding: 0 20px; }
+        .chapter-intro { position: relative; width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; text-align: center; padding: 15vh 20px 0 20px; }
         .chapter-typewriter-text { font-family: 'Caveat', cursive; font-size: 5.5rem; font-weight: 600; color: #ff9a9e; text-shadow: 0 2px 15px rgba(255, 154, 158, 0.3); margin-bottom: 10px; min-height: 100px; }
         .chapter-typewriter-sub { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: #fff; opacity: 0.9; min-height: 45px; letter-spacing: 1px; }
         .chapter-cursor::after { content: '|'; animation: blink 1s step-end infinite; }
@@ -330,12 +330,30 @@
         .chapter-scroll-deeper { text-align: center; margin-top: 50px; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 182, 193, 0.6); font-weight: 500; animation: breatheHint 3s infinite alternate; }
         @keyframes breatheHint { from { opacity: 0.3; } to { opacity: 1; text-shadow: 0 0 10px rgba(255,182,193,0.4); } }
 
-        .chapter-void-section { position: relative; width: 100%; padding: 150px 25px 150px 25px; background: linear-gradient(to bottom, transparent 0%, #0d0205 15%, #0d0205 100%); z-index: 3; display: flex; flex-direction: column; align-items: center; }
-        .chapter-letter-content { width: 100%; max-width: 500px; }
+        .chapter-void-section { position: relative; width: 100%; padding: 100px 25px 150px 25px; background: linear-gradient(to bottom, transparent 0%, #0d0205 15%, #0d0205 100%); z-index: 3; display: flex; flex-direction: column; align-items: center; }
+        
+        /* THE NEW LOVELY FRAME FOR THE LETTER */
+        .chapter-letter-frame {
+            width: 100%; max-width: 500px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-radius: 24px;
+            padding: 40px 30px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 154, 158, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .chapter-letter-frame::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #ff9a9e, transparent);
+        }
+        
+        .chapter-letter-content { width: 100%; }
         .chapter-reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
         .chapter-reveal.active { opacity: 1; transform: translateY(0); }
-        .chapter-void-greeting { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; margin-bottom: 40px; }
-        .chapter-void-p { font-size: 1rem; line-height: 1.9; color: #ddd; margin-bottom: 25px; font-weight: 300; letter-spacing: 0.3px; }
+        .chapter-void-p { font-size: 1rem; line-height: 1.9; color: #e0e0e0; margin-bottom: 25px; font-weight: 300; letter-spacing: 0.3px; }
         .chapter-void-signature { font-family: 'Caveat', cursive; font-size: 2.8rem; color: #ffb6c1; margin-top: 60px; text-align: right; text-shadow: 0 2px 15px rgba(255,154,158,0.2); }
 
     </style>
@@ -419,32 +437,35 @@
         </section>
 
         <section class="chapter-void-section">
-            <div class="chapter-letter-content">
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">It's been two months together yhabebteee!!! ana bahebek awe ylara whafdal ahbek daymn yrouhy, ana mbsot awe enna 3adena shahren maa baad, aado aalena bsor3a gdn bs bgd dol aktr shahren kont mbsot fehom fhyate, kano khofaf gdn wmhslsh benna mshakl kter elhamdolelah whta elhagat elbaseta ele haset aarfna naadeha maa baad yhabebte. ana mbsot bkol lahza adenaha maa baad ylara, wmotahames gdn lel youm ele lara htkon mraty feh insha'allah wn'dy el3omr kolo maa baad ba wnsafr wnaaml kol ele nfsna feh kda yhabebte.</p>
+            <!-- THE LOVELY FRAME -->
+            <div class="chapter-letter-frame chapter-reveal">
+                <div class="chapter-letter-content">
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">It's been two months together yhabebteee!!! ana bahebek awe ylara whafdal ahbek daymn yrouhy, ana mbsot awe enna 3adena shahren maa baad, aado aalena bsor3a gdn bs bgd dol aktr shahren kont mbsot fehom fhyate, kano khofaf gdn wmhslsh benna mshakl kter elhamdolelah whta elhagat elbaseta ele haset aarfna naadeha maa baad yhabebte. ana mbsot bkol lahza adenaha maa baad ylara, wmotahames gdn lel youm ele lara htkon mraty feh insha'allah wn'dy el3omr kolo maa baad ba wnsafr wnaaml kol ele nfsna feh kda yhabebte.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">Lara ana bamot feke, la bgd bahebek mn kol alby wshayf feke kol haga helwa yrouhy, lara ana mn youm ma shoftk wna msh shayfk gher my future wife bgd ba! kol shwya b3od afkr maa nfse bla'y en faaln kol khatwa aayz akhodha fhyate aayzk tb'e shrekte wmaaya feha wnengah maa baad fkol haga kda yhabebte.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">Rouhy ana msh aayz akon maa ay had gherk, ana ama sd't wsltlk wmsh w3omre ma hafarat feke abdn yhabebte aw haaml haga tdy3k mne, wna maake yhabebte bkon aktr wahd mbsot fldnya de, habebte perfect wbgd ana mahzoz beha gdn, mohtrma, gamela awe awee, hadya w3a'la kda, damha khafef gdn wbhb hzarna maa baad awe, gamela tane aashan ana b-crush aala lara gdn ba wmo3gb beha, fa tkhyle kol da whagat tnya kteer wmaa kol da bthbne kman, m'drsh ady3k mn ede abdn ylara wallahe ana aktr wahd mbsot tol ma ente gmbe fa baad eznk mtbaadesh aany abdn.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">Gher kol da ba, habebte loyal gdn! bgd wask feke gdn yhabebte wmhma kan elmwkf bb'a mrtah aashan wask fhabebte, bagher aaleha gdn, gdnnn ba bagher aaleha mn abl ma nkon maa baad asln, bs fa 3omr ma kan fe aadam seka yhabebte bs lw kont rkhm maake f ay mra fa da hob wghera wallahe aashan ana bamot feke.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">Habebte ana asf leke aashan day'tk kter gdn elftra ele fatt, hzary faaln byb'a rkhm maake wna mbakhodsh baly fa ana asf leke gdn yhabebte wh'k aalya whakhod baly baad kda, Lara ana bahebek awe w3omre ma hb'a aayz akhsrk, fa samhene aala kol mra day'tk feha yhabebte aashan ana malesh gherk ylara wmsh aayzk tb'e shayla mne fhaga. waad yhabebte ene hhawl atghyr fkol haga lel ahsn aashank, aashan lara tb'a fakhora beya kda wmkhlesh lara nfsha f ay haga zy ma heya mkhlyane mnfsesh f ay haga fldnya de.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">habebte whshane awe awe ba, aayz ashofk awe ylara wnnzl wnhb fbaad kda. b'alna kter mnzlnash wkol youm habebte btwhshne aktr mlyoum ele ablo bgd, motahames awe lyoum eltrail aashan hnnzl maa baad feh, wmotahames aktr l turkey ba htb'a khatera gdn dee, awl mra asafr fhyate hyb'a maa habebteee!!! wmotahames aktr bkter gdn lel youm ele ana wlara hnkon maa baad daymn feh wlara htkon my wife bgdd ba!!</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p">ana mbsot awe en awl shahren aado helwen awe w3o'bal el3omr kolo lena yhabebte, shokrn aala kol kelma oltehale yrouhy, wshokrn gdn aala eid melady ele awl mra atbst feh fhyate ykon maake ylara, bgd youm 3omre ma hnsah. wshokrn aala kol haga helwa aamlteha aashan tbstene.</p>
+                    </div>
+                    <div class="chapter-reveal">
+                        <p class="chapter-void-p" style="color: #ffb6c1; font-weight: 500;">Lara ana baasha'ekk, bgd bahebek mn kol alby rbna ykhleke leya daymn yrouhy wmyhrmnesh mnk abdn kda wtfdle gmbe el3omr kolo insha'allah yhabebte insha'allahh.❤️</p>
+                    </div>
+                    <div class="chapter-void-signature chapter-reveal">Yours,<br>Mohamed</div>
                 </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">Lara ana bamot feke, la bgd bahebek mn kol alby wshayf feke kol haga helwa yrouhy, lara ana mn youm ma shoftk wna msh shayfk gher my future wife bgd ba! kol shwya b3od afkr maa nfse bla'y en faaln kol khatwa aayz akhodha fhyate aayzk tb'e shrekte wmaaya feha wnengah maa baad fkol haga kda yhabebte.</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">Rouhy ana msh aayz akon maa ay had gherk, ana ama sd't wsltlk wmsh w3omre ma hafarat feke abdn yhabebte aw haaml haga tdy3k mne, wna maake yhabebte bkon aktr wahd mbsot fldnya de, habebte perfect wbgd ana mahzoz beha gdn, mohtrma, gamela awe awee, hadya w3a'la kda, damha khafef gdn wbhb hzarna maa baad awe, gamela tane aashan ana b-crush aala lara gdn ba wmo3gb beha, fa tkhyle kol da whagat tnya kteer wmaa kol da bthbne kman, m'drsh ady3k mn ede abdn ylara wallahe ana aktr wahd mbsot tol ma ente gmbe fa baad eznk mtbaadesh aany abdn.</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">Gher kol da ba, habebte loyal gdn! bgd wask feke gdn yhabebte wmhma kan elmwkf bb'a mrtah aashan wask fhabebte, bagher aaleha gdn, gdnnn ba bagher aaleha mn abl ma nkon maa baad asln, bs fa 3omr ma kan fe aadam seka yhabebte bs lw kont rkhm maake f ay mra fa da hob wghera wallahe aashan ana bamot feke.</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">Habebte ana asf leke aashan day'tk kter gdn elftra ele fatt, hzary faaln byb'a rkhm maake wna mbakhodsh baly fa ana asf leke gdn yhabebte wh'k aalya whakhod baly baad kda, Lara ana bahebek awe w3omre ma hb'a aayz akhsrk, fa samhene aala kol mra day'tk feha yhabebte aashan ana malesh gherk ylara wmsh aayzk tb'e shayla mne fhaga. waad yhabebte ene hhawl atghyr fkol haga lel ahsn aashank, aashan lara tb'a fakhora beya kda wmkhlesh lara nfsha f ay haga zy ma heya mkhlyane mnfsesh f ay haga fldnya de.</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">habebte whshane awe awe ba, aayz ashofk awe ylara wnnzl wnhb fbaad kda. b'alna kter mnzlnash wkol youm habebte btwhshne aktr mlyoum ele ablo bgd, motahames awe lyoum eltrail aashan hnnzl maa baad feh, wmotahames aktr l turkey ba htb'a khatera gdn dee, awl mra asafr fhyate hyb'a maa habebteee!!! wmotahames aktr bkter gdn lel youm ele ana wlara hnkon maa baad daymn feh wlara htkon my wife bgdd ba!!</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p">ana mbsot awe en awl shahren aado helwen awe w3o'bal el3omr kolo lena yhabebte, shokrn aala kol kelma oltehale yrouhy, wshokrn gdn aala eid melady ele awl mra atbst feh fhyate ykon maake ylara, bgd youm 3omre ma hnsah. wshokrn aala kol haga helwa aamlteha aashan tbstene.</p>
-                </div>
-                <div class="chapter-reveal">
-                    <p class="chapter-void-p" style="color: #ffb6c1; font-weight: 500;">Lara ana baasha'ekk, bgd bahebek mn kol alby rbna ykhleke leya daymn yrouhy wmyhrmnesh mnk abdn kda wtfdle gmbe el3omr kolo insha'allah yhabebte insha'allahh.❤️</p>
-                </div>
-                <div class="chapter-void-signature chapter-reveal">Yours,<br>Mohamed</div>
             </div>
         </section>
     </div>
