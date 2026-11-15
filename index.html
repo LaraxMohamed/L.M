@@ -64,13 +64,22 @@
         .time-value { font-size: 1.6rem; font-weight: 600; color: #ffffff; }
         .time-label { font-size: 0.6rem; color: #777; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 5px; }
 
-        .note-banner { display: none; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, rgba(255,154,158,0.2), rgba(254,207,239,0.1)); border: 1px solid rgba(255, 154, 158, 0.4); box-shadow: 0 0 20px rgba(255, 154, 158, 0.2); border-radius: 16px; padding: 14px 20px; margin-bottom: 15px; width: 100%; cursor: pointer; color: #fff; font-weight: 500; font-size: 0.95rem; animation: pulseBanner 2s infinite alternate; }
-        .note-banner:active { transform: scale(0.98); }
-        .note-banner i { color: #ff9a9e; font-size: 1.2rem; }
-        .note-banner.read { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); animation: none; box-shadow: none; color: #ccc; }
-        .note-banner.read i { color: #aaa; }
-        @keyframes pulseBanner { from { box-shadow: 0 0 10px rgba(255, 154, 158, 0.1); } to { box-shadow: 0 0 25px rgba(255, 154, 158, 0.3); } }
-
+        /* --- CHAPTER 02 HIGHLIGHT TILE --- */
+        .chapter-highlight { 
+            display: flex; align-items: center; justify-content: center; gap: 12px; 
+            background: linear-gradient(135deg, rgba(255, 107, 129, 0.2), rgba(255, 154, 158, 0.05)); 
+            border: 1px solid rgba(255, 107, 129, 0.5); 
+            box-shadow: 0 0 20px rgba(255, 107, 129, 0.2); 
+            border-radius: 16px; padding: 14px 20px; margin-bottom: 15px; width: 100%; 
+            cursor: pointer; color: #fff; font-weight: 500; font-size: 1.1rem; 
+            font-family: 'Caveat', cursive;
+            animation: pulseBanner 2s infinite alternate; 
+            text-decoration: none;
+        }
+        .chapter-highlight:active { transform: scale(0.98); }
+        .chapter-highlight i { color: #ff6b81; font-size: 1.3rem; }
+        @keyframes pulseBanner { from { box-shadow: 0 0 10px rgba(255, 107, 129, 0.1); } to { box-shadow: 0 0 25px rgba(255, 107, 129, 0.4); } }
+        
         .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; }
         .tile { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 35px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(20px); cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s; text-decoration: none; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; text-align: center; }
         .tile:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.1); }
@@ -255,6 +264,80 @@
         .red-wax-seal { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background: radial-gradient(circle at 30% 30%, #b81d2f 0%, #7d101d 50%, #40050c 100%); border-radius: 50%; box-shadow: inset 0 -2px 6px rgba(0,0,0,0.5), 0 5px 10px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; font-size: 28px; color: #290207; text-shadow: 1px 1px 1px rgba(255,255,255,0.2), -1px -1px 2px rgba(0,0,0,0.6); z-index: 10; }
         .torn-paper h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 26px; text-align: center; border-bottom: 2px solid rgba(90, 10, 16, 0.3); padding-bottom: 15px; margin-bottom: 30px; color: #5a0a10; direction: ltr; }
         .torn-paper p { font-family: 'Cairo', sans-serif; font-size: 16px; line-height: 1.9; margin-bottom: 20px; font-weight: 600; color: #333; }
+
+        /* --- NEW CHAPTER 02 OVERLAY --- */
+        #chapter02-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
+            background: #1a050a; z-index: 2000;
+            display: flex; flex-direction: column;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.5s ease;
+            overflow-y: auto; overflow-x: hidden;
+            -ms-overflow-style: none; scrollbar-width: none;
+        }
+        #chapter02-overlay::-webkit-scrollbar { display: none; }
+        #chapter02-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .close-chapter-btn {
+            position: fixed; top: calc(20px + env(safe-area-inset-top)); left: 20px;
+            z-index: 3000; background: rgba(255,255,255,0.1); border: none;
+            color: #fff; width: 44px; height: 44px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(10px);
+            transition: 0.2s;
+        }
+        .close-chapter-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.2); }
+
+        /* Copy of Chapter 02 CSS (Scoped inside the overlay) */
+        .chapter-ambient-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, rgba(138, 28, 56, 0.25), rgba(26, 5, 10, 1) 75%); filter: blur(40px); z-index: 0; pointer-events: none; animation: breatheBg 8s infinite alternate ease-in-out; }
+        @keyframes breatheBg { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.05); opacity: 1; } }
+        .chapter-particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; }
+        .chapter-particle { position: absolute; background: rgba(255, 182, 193, 0.4); box-shadow: 0 0 10px rgba(255, 154, 158, 0.3); border-radius: 50%; animation: floatUp linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+        .chapter-intro { position: relative; width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; text-align: center; padding: 0 20px; }
+        .chapter-typewriter-text { font-family: 'Caveat', cursive; font-size: 5.5rem; font-weight: 600; color: #ff9a9e; text-shadow: 0 2px 15px rgba(255, 154, 158, 0.3); margin-bottom: 10px; min-height: 100px; }
+        .chapter-typewriter-sub { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: #fff; opacity: 0.9; min-height: 45px; letter-spacing: 1px; }
+        .chapter-cursor::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .chapter-scroll-hint { position: absolute; bottom: 50px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,182,193,0.5); animation: floatHint 2s infinite alternate; transition: opacity 0.5s; opacity: 0; }
+        .chapter-scroll-hint.show-hint { opacity: 1; }
+        @keyframes floatHint { from { transform: translateY(0); } to { transform: translateY(10px); } }
+
+        .chapter-slider-section { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; padding: 60px 0; }
+        .chapter-slider-title { font-family: 'Caveat', cursive; font-size: 2.2rem; color: #ffb6c1; margin-bottom: 30px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); text-align: center; width: 85%; }
+        .chapter-slider-wrapper { position: relative; width: 85vw; max-width: 400px; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.15); margin-bottom: 30px; }
+        .chapter-img-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .chapter-after-img { z-index: 1; } 
+        .chapter-before-container { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; z-index: 2; }
+        .chapter-before-img { width: 85vw; max-width: 400px; height: 100%; object-fit: cover; object-position: left; }
+        .chapter-slider-divider { position: absolute; top: 0; left: 50%; height: 100%; width: 2px; background: #fff; z-index: 5; pointer-events: none; box-shadow: 0 0 15px rgba(0,0,0,0.8); transform: translateX(-50%); }
+        .chapter-slider-thumb { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 2px solid #fff; border-radius: 50%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; display: flex; justify-content: center; align-items: center; color: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.5); font-size: 0.9rem; transition: opacity 0.4s ease; }
+        .chapter-slider-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; opacity: 0; cursor: grab; }
+        .chapter-slider-input:active { cursor: grabbing; }
+        .chapter-photo-label { position: absolute; bottom: 15px; font-weight: 600; font-size: 0.75rem; background: rgba(0,0,0,0.6); padding: 6px 14px; border-radius: 20px; color: #fff; backdrop-filter: blur(5px); letter-spacing: 1px; text-transform: uppercase; }
+        .chapter-label-left { left: 15px; z-index: 4; transition: opacity 0.3s; }
+        .chapter-label-right { right: 15px; z-index: 1; }
+
+        .chapter-slider-subtext { font-family: 'Caveat', cursive; font-size: 2.2rem; color: #ffb6c1; text-shadow: 0 2px 10px rgba(0,0,0,0.5); text-align: center; width: 85%; }
+
+        .chapter-things-section { position: relative; width: 100%; padding: 100px 20px; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .chapter-glass-panel { width: 100%; max-width: 500px; background: rgba(26, 5, 10, 0.45); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(255, 182, 193, 0.15); border-radius: 30px; padding: 50px 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .chapter-things-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; margin-bottom: 40px; text-align: center; }
+        .chapter-thing-item { margin-bottom: 35px; }
+        .chapter-thing-title { font-family: 'Caveat', cursive; font-size: 2.2rem; color: #ff9a9e; margin-bottom: 8px; }
+        .chapter-thing-desc { font-size: 0.95rem; line-height: 1.6; color: #f0f0f0; font-weight: 300; }
+        .chapter-scroll-deeper { text-align: center; margin-top: 50px; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 182, 193, 0.6); font-weight: 500; animation: breatheHint 3s infinite alternate; }
+        @keyframes breatheHint { from { opacity: 0.3; } to { opacity: 1; text-shadow: 0 0 10px rgba(255,182,193,0.4); } }
+
+        .chapter-void-section { position: relative; width: 100%; padding: 150px 25px 150px 25px; background: linear-gradient(to bottom, transparent 0%, #0d0205 15%, #0d0205 100%); z-index: 3; display: flex; flex-direction: column; align-items: center; }
+        .chapter-letter-content { width: 100%; max-width: 500px; }
+        .chapter-reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .chapter-reveal.active { opacity: 1; transform: translateY(0); }
+        .chapter-void-greeting { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; margin-bottom: 40px; }
+        .chapter-void-p { font-size: 1rem; line-height: 1.9; color: #ddd; margin-bottom: 25px; font-weight: 300; letter-spacing: 0.3px; }
+        .chapter-void-signature { font-family: 'Caveat', cursive; font-size: 2.8rem; color: #ffb6c1; margin-top: 60px; text-align: right; text-shadow: 0 2px 15px rgba(255,154,158,0.2); }
+
     </style>
 </head>
 <body id="app-body">
@@ -277,6 +360,93 @@
         <div class="intro-text" id="intro-text-1">Decrypting Memories...</div>
         <div class="intro-text title" id="intro-text-2">Chapter 01</div>
         <div class="intro-text subtitle" id="intro-text-3">One month of us.</div>
+    </div>
+
+    <!-- NEW CHAPTER 02 OVERLAY -->
+    <div id="chapter02-overlay">
+        <button class="close-chapter-btn" onclick="closeChapter02()"><i class="fa-solid fa-chevron-left"></i></button>
+        
+        <div class="chapter-ambient-bg"></div>
+        <div class="chapter-particles" id="chapter-particles"></div>
+
+        <section class="chapter-intro">
+            <div class="chapter-typewriter-text chapter-cursor" id="chapter-type-title"></div>
+            <div class="chapter-typewriter-sub" id="chapter-type-sub"></div>
+            <div class="chapter-scroll-hint" id="chapter-scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+        </section>
+
+        <section class="chapter-slider-section">
+            <div class="chapter-slider-title chapter-reveal">From Day 01...</div>
+            <div class="chapter-slider-wrapper chapter-reveal">
+                <img class="chapter-img-layer chapter-after-img" src="flowers.jpg" alt="Day 60">
+                <div class="chapter-photo-label chapter-label-right">Day 60</div>
+                <div class="chapter-before-container" id="chapter-before-box">
+                    <img class="chapter-before-img" id="chapter-before-img-el" src="photo1.jpg" alt="Day 01">
+                </div>
+                <div class="chapter-photo-label chapter-label-left" id="chapter-before-label">Day 01</div>
+                <input type="range" min="0" max="100" value="50" class="chapter-slider-input" id="chapter-slider">
+                <div class="chapter-slider-divider" id="chapter-slider-divider"></div>
+                <div class="chapter-slider-thumb" id="chapter-slider-thumb"><i class="fa-solid fa-arrows-left-right"></i></div>
+            </div>
+            <div class="chapter-slider-subtext chapter-reveal">..to Day 60, w ente ahla haga f hyaty.</div>
+        </section>
+
+        <section class="chapter-things-section">
+            <div class="chapter-glass-panel chapter-reveal">
+                <div class="chapter-things-title">60 Days of You</div>
+                <div class="chapter-thing-item chapter-reveal">
+                    <div class="chapter-thing-title">01. Looking At You</div>
+                    <div class="chapter-thing-desc">lara gamela awe bgd, habebte helwa gdnn ba wkol ma b-realize ene maa lara bb'a mbsot gdn ene maa wahda bel halawa de. b-crush aala lara mn Grade 10 baa🤫 rbna ykhlele lara habebte.</div>
+                </div>
+                <div class="chapter-thing-item chapter-reveal">
+                    <div class="chapter-thing-title">02. Your Smile</div>
+                    <div class="chapter-thing-desc">bamot fdehket lara, tkhyle kol youm elsobh aroh elmdrsa ala'y lara btdhkle kda. ehsas 3omrk ma httkhyleh wallahe mfesh haga ahla mn kda abd' beha youmy! rbna ykhleke leya yhabebte.</div>
+                </div>
+                <div class="chapter-thing-item chapter-reveal">
+                    <div class="chapter-thing-title">03. Your Personality</div>
+                    <div class="chapter-thing-desc">baheb feke gdn ba yhabebte, enk bgd msh mkhlyane nfse f ay haga, damek khafef gdn wbnzhr maa baad kter, habebte hadya gdn w3a'la bs fnfs elw't msh k'eba khals wbnheb fbaad gdn ba, wbhs lara zawga salha gdn ba bsraha. wgher kol da, lara bthbne gdn wde haga aande bldnya kolha w3omre ma kont atkhyl ene awsl lel point de, fa rbna ykhleke leya daymn kda yhabebte wmyhrmnesh mnk abdn.</div>
+                </div>
+                <div class="chapter-thing-item chapter-reveal">
+                    <div class="chapter-thing-title">04. Your Cheeks</div>
+                    <div class="chapter-thing-desc">habebte cute gdn gdnnn ba! bamot fkhdod lara bgd cute awe wfluffy kda, wama habebte btedhak aw bttksf byb'o pink kda wgomal gdnn bgd bahebhom awe. yrb lara habebte tfdl gmbe daymn kda!</div>
+                </div>
+                <div class="chapter-thing-item chapter-reveal">
+                    <div class="chapter-thing-title">05. Being With You</div>
+                    <div class="chapter-thing-desc">aktr haga btbst feha ba, wente gmbe kda yhabebte. bgd bb'a fas3d lhzat hyate wbyb'a nfse elyoum mykhlassh kda, bb'a mbsot awe wna gmbe elshakhs ele etmanet daymn akon maah wfaaln wslt wb'ena maa baad yhabebte!! whshane awe wb'alna kter mnzlnash bs hanet yhabebte kolha esbo3en wnnzl wntbst wnhb fbaad gdn ba. my future wifee insha'allah yrouhy msh aayz ay hd gherk bgddd.❤️💍</div>
+                </div>
+                <div class="chapter-scroll-deeper chapter-reveal">Access secure letter...</div>
+            </div>
+        </section>
+
+        <section class="chapter-void-section">
+            <div class="chapter-letter-content">
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">It's been two months together yhabebteee!!! ana bahebek awe ylara whafdal ahbek daymn yrouhy, ana mbsot awe enna 3adena shahren maa baad, aado aalena bsor3a gdn bs bgd dol aktr shahren kont mbsot fehom fhyate, kano khofaf gdn wmhslsh benna mshakl kter elhamdolelah whta elhagat elbaseta ele haset aarfna naadeha maa baad yhabebte. ana mbsot bkol lahza adenaha maa baad ylara, wmotahames gdn lel youm ele lara htkon mraty feh insha'allah wn'dy el3omr kolo maa baad ba wnsafr wnaaml kol ele nfsna feh kda yhabebte.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">Lara ana bamot feke, la bgd bahebek mn kol alby wshayf feke kol haga helwa yrouhy, lara ana mn youm ma shoftk wna msh shayfk gher my future wife bgd ba! kol shwya b3od afkr maa nfse bla'y en faaln kol khatwa aayz akhodha fhyate aayzk tb'e shrekte wmaaya feha wnengah maa baad fkol haga kda yhabebte.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">Rouhy ana msh aayz akon maa ay had gherk, ana ama sd't wsltlk wmsh w3omre ma hafarat feke abdn yhabebte aw haaml haga tdy3k mne, wna maake yhabebte bkon aktr wahd mbsot fldnya de, habebte perfect wbgd ana mahzoz beha gdn, mohtrma, gamela awe awee, hadya w3a'la kda, damha khafef gdn wbhb hzarna maa baad awe, gamela tane aashan ana b-crush aala lara gdn ba wmo3gb beha, fa tkhyle kol da whagat tnya kteer wmaa kol da bthbne kman, m'drsh ady3k mn ede abdn ylara wallahe ana aktr wahd mbsot tol ma ente gmbe fa baad eznk mtbaadesh aany abdn.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">Gher kol da ba, habebte loyal gdn! bgd wask feke gdn yhabebte wmhma kan elmwkf bb'a mrtah aashan wask fhabebte, bagher aaleha gdn, gdnnn ba bagher aaleha mn abl ma nkon maa baad asln, bs fa 3omr ma kan fe aadam seka yhabebte bs lw kont rkhm maake f ay mra fa da hob wghera wallahe aashan ana bamot feke.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">Habebte ana asf leke aashan day'tk kter gdn elftra ele fatt, hzary faaln byb'a rkhm maake wna mbakhodsh baly fa ana asf leke gdn yhabebte wh'k aalya whakhod baly baad kda, Lara ana bahebek awe w3omre ma hb'a aayz akhsrk, fa samhene aala kol mra day'tk feha yhabebte aashan ana malesh gherk ylara wmsh aayzk tb'e shayla mne fhaga. waad yhabebte ene hhawl atghyr fkol haga lel ahsn aashank, aashan lara tb'a fakhora beya kda wmkhlesh lara nfsha f ay haga zy ma heya mkhlyane mnfsesh f ay haga fldnya de.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">habebte whshane awe awe ba, aayz ashofk awe ylara wnnzl wnhb fbaad kda. b'alna kter mnzlnash wkol youm habebte btwhshne aktr mlyoum ele ablo bgd, motahames awe lyoum eltrail aashan hnnzl maa baad feh, wmotahames aktr l turkey ba htb'a khatera gdn dee, awl mra asafr fhyate hyb'a maa habebteee!!! wmotahames aktr bkter gdn lel youm ele ana wlara hnkon maa baad daymn feh wlara htkon my wife bgdd ba!!</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p">ana mbsot awe en awl shahren aado helwen awe w3o'bal el3omr kolo lena yhabebte, shokrn aala kol kelma oltehale yrouhy, wshokrn gdn aala eid melady ele awl mra atbst feh fhyate ykon maake ylara, bgd youm 3omre ma hnsah. wshokrn aala kol haga helwa aamlteha aashan tbstene.</p>
+                </div>
+                <div class="chapter-reveal">
+                    <p class="chapter-void-p" style="color: #ffb6c1; font-weight: 500;">Lara ana baasha'ekk, bgd bahebek mn kol alby rbna ykhleke leya daymn yrouhy wmyhrmnesh mnk abdn kda wtfdle gmbe el3omr kolo insha'allah yhabebte insha'allahh.❤️</p>
+                </div>
+                <div class="chapter-void-signature chapter-reveal">Yours,<br>Mohamed</div>
+            </div>
+        </section>
     </div>
 
     <div class="mobile-container">
@@ -307,9 +477,10 @@
                 </div>
             </div>
 
-            <div id="morning-note-banner" class="note-banner" onclick="openNote()">
-                <i id="note-icon" class="fa-solid fa-envelope"></i>
-                <span id="note-title">Morning Letter</span>
+            <!-- CHAPTER 02 HIGHLIGHT TILE -->
+            <div class="chapter-highlight" onclick="openChapter02()">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Chapter 02</span>
             </div>
 
             <div class="grid-container">
@@ -347,11 +518,9 @@
             <button class="seal-btn" onclick="submitLaraNote()"><i class="fa-solid fa-lock"></i> Seal & Send</button>
         </div>
 
-        <!-- INTEGRATED EXACT PROMISE SCREEN -->
         <div id="promise-screen" class="screen slide-hidden">
             <i class="fa-solid fa-chevron-left" onclick="closePromise()" style="position: absolute; top: calc(20px + env(safe-area-inset-top)); left: 20px; z-index: 9999; color: #fff; font-size: 1.5rem; cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,0.5);"></i>
             
-            <!-- STAGE 1: REALISTIC ENVELOPE -->
             <div id="envelope-scene">
                 <div class="top-text">A Promise To You 🤍</div>
                 <div class="open-text">Open it</div>
@@ -367,12 +536,10 @@
                 </div>
             </div>
 
-            <!-- STAGE 2: THE SCRAPBOOK REVEAL -->
             <div id="scrapbook-scene">
                 <div class="scrapbook-container">
                     
                     <div class="film-strip">
-                        <!-- Corrected to use exact GitHub repo files -->
                         <img src="photo1.jpg" alt="Night Photo">
                         <video autoplay loop muted playsinline>
                             <source src="video1.mp4" type="video/mp4">
@@ -422,7 +589,6 @@
 
             <div class="photo-gallery-title">The Archives</div>
             <div class="polaroid-scroll">
-                <!-- Corrected Gallery: Exact GitHub Files -->
                 <div class="polaroid" onclick="openLightbox(this)"><img src="photo1.jpg" alt="Memory"><div class="polaroid-caption">Where it started</div></div>
                 <div class="polaroid" onclick="openLightbox(this)"><video src="video1.mp4" autoplay loop muted playsinline></video><div class="polaroid-caption">My favorite smile</div></div>
                 <div class="polaroid" onclick="openLightbox(this)"><img src="photo2.jpg" alt="Memory"></div>
@@ -470,7 +636,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
-        import { getDatabase, ref, push, onValue, serverTimestamp, update, set, remove } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-database.js";
+        import { getDatabase, ref, push, onValue, serverTimestamp, update, set } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBrjUFPcoAUuvUGTofcZOjOaT8__dLjdJU",
@@ -652,90 +818,25 @@
             typingTimeout = setTimeout(() => { set(ref(db, 'settings/typing/lara'), false); }, 2000);
         });
 
-        const noteBanner = document.getElementById('morning-note-banner');
-        const noteContent = document.getElementById('daily-note-content');
-        
-        // --- SYNC WITH ADMIN TOOLS FOR MORNING LETTER ---
         onValue(ref(db, 'morningNote'), (snapshot) => {
             if(snapshot.exists()) {
                 morningNoteData = snapshot.val();
-                updateMorningBannerState();
             } else {
                 morningNoteData = null;
-                noteBanner.style.display = 'none';
-                noteContent.innerText = "Loading...";
             }
         });
 
-        function updateMorningBannerState() {
-            if (!morningNoteData || !morningNoteData.text) {
-                noteBanner.style.display = 'none';
-                noteContent.innerText = "Loading...";
-                return;
-            }
-
-            noteBanner.style.display = 'flex';
-            noteBanner.classList.remove('read');
-
-            // Set the content immediately so it's ready when she opens it
-            noteContent.innerText = morningNoteData.text;
-
-            if (morningNoteData.read) {
-                noteBanner.classList.add('read');
-                document.getElementById('note-title').innerText = "Morning Letter (Read)";
-                document.getElementById('note-icon').className = "fa-solid fa-envelope-open-text";
-            } else {
-                document.getElementById('note-title').innerText = "Morning Letter";
-                document.getElementById('note-icon').className = "fa-solid fa-envelope";
-            }
-        }
-
-        // Check every minute if the letter has unlocked while the app is open
-        setInterval(updateMorningBannerState, 60000);
-
-        // --- EGYPT TIMEZONE HELPER (UTC+2) ---
-        function getEgyptTime() {
-            const now = new Date();
-            // Egypt is UTC+2 (Winter Time as of late 2023 onwards)
-            // Get UTC time in ms, add 2 hours
-            const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
-            const egyptMs = utcMs + (2 * 60 * 60 * 1000); 
-            return new Date(egyptMs);
-        }
-
         function getUnlockTime() {
-            const egyptNow = getEgyptTime();
-            const egyptHour = egyptNow.getHours();
-            
-            let egyptUnlock = new Date(egyptNow);
-            
-            // If it's 10 PM or later -> unlock tomorrow at 6 AM
-            if (egyptHour >= 22) {
-                egyptUnlock.setDate(egyptUnlock.getDate() + 1);
-                egyptUnlock.setHours(6, 0, 0, 0);
-            } 
-            // If it's before 6 AM -> unlock today at 6 AM
-            else if (egyptHour < 6) {
-                egyptUnlock.setHours(6, 0, 0, 0);
-            } 
-            // During the day (shouldn't happen due to block, but safe fallback)
-            else {
-                return Date.now();
-            }
-            
-            // Convert the Egypt target time back to UTC milliseconds for the timestamp
-            const unlockUtcMs = egyptUnlock.getTime() - (2 * 60 * 60 * 1000);
-            return unlockUtcMs;
+            let now = new Date();
+            let hour = now.getHours();
+            let unlock = new Date(now);
+            if (hour >= 22) { unlock.setDate(unlock.getDate() + 1); unlock.setHours(6, 0, 0, 0); } 
+            else if (hour < 6) { unlock.setHours(6, 0, 0, 0); } 
+            else { return now.getTime(); } 
+            return unlock.getTime();
         }
 
         window.submitLaraNote = function() {
-            const egyptHour = getEgyptTime().getHours();
-            // Strict check: Only allow writing between 10 PM and 6 AM Egypt Time
-            if (egyptHour >= 6 && egyptHour < 22) {
-                alert("The letter drop only opens at night (10:00 PM to 6:00 AM Egypt Time).");
-                return;
-            }
-
             const txt = document.getElementById('lara-note-input').value.trim();
             if(txt === "") return;
             
@@ -753,16 +854,16 @@
             window.closeWriteMenu();
             
             if (unlock > Date.now()) { 
-                alert("Letter sealed! Mohamed will receive it at 6:00 AM Egypt Time."); 
+                alert("Letter sealed! Mohamed will receive it at 6:00 AM."); 
             } else { 
                 alert("Note securely delivered."); 
             }
         };
 
         window.openWriteMenu = function() { 
-            const egyptHour = getEgyptTime().getHours();
-            if (egyptHour >= 6 && egyptHour < 22) {
-                alert("The letter drop only opens at night (10:00 PM to 6:00 AM Egypt Time).");
+            const hour = new Date().getHours();
+            if (hour >= 6 && hour < 22) {
+                alert("The letter drop only opens at night (10:00 PM to 6:00 AM).");
                 return;
             }
             const dScreen = document.getElementById('dashboard-screen');
@@ -786,253 +887,6 @@
             }, 400); 
         };
 
-        // --- ANIMATED SCRATCH CARD LOGIC ---
-        let scratchCanvas, scratchCtx;
-        let isScratching = false;
-        let hasScratchedEnough = false;
-        let animationFrameId = null;
-        let scratchParticles = []; // For the floating emojis
-
-        function initScratchCard() {
-            scratchCanvas = document.getElementById('scratch-canvas');
-            const container = document.getElementById('letter-container');
-            if (!scratchCanvas || !container) return;
-
-            // Set canvas size to match container
-            const rect = container.getBoundingClientRect();
-            scratchCanvas.width = rect.width;
-            scratchCanvas.height = rect.height;
-
-            scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
-
-            // Reset state
-            isScratching = false;
-            hasScratchedEnough = false;
-            scratchCanvas.classList.remove('fade-out');
-            document.getElementById('scratch-hint').style.display = 'block';
-
-            // --- INITIALIZE FLOATING PARTICLES ---
-            scratchParticles = [];
-            const emojis = ['🫂', '❤️', '✨', '💕'];
-            const numParticles = Math.floor((scratchCanvas.width * scratchCanvas.height) / 15000); // Density based on area
-
-            for (let i = 0; i < numParticles; i++) {
-                scratchParticles.push({
-                    x: Math.random() * scratchCanvas.width,
-                    y: Math.random() * scratchCanvas.height,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5,
-                    size: Math.random() * 20 + 15, // Font size 15px to 35px
-                    opacity: Math.random() * 0.6 + 0.3,
-                    rotation: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.02,
-                    emoji: emojis[Math.floor(Math.random() * emojis.length)]
-                });
-            }
-
-            // Add the central 16.09 text as a special particle
-            scratchParticles.push({
-                x: scratchCanvas.width / 2,
-                y: scratchCanvas.height / 2,
-                vx: 0, vy: 0,
-                size: 80, // Large Caveat font
-                opacity: 0.9,
-                rotation: 0,
-                rotSpeed: 0,
-                emoji: '16.09',
-                isMainText: true
-            });
-
-            // Start the animation loop
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
-            animateScratchMask();
-
-            // Attach event listeners (remove old ones to prevent duplicates)
-            scratchCanvas.removeEventListener('mousedown', startScratch);
-            scratchCanvas.removeEventListener('touchstart', startScratch);
-            scratchCanvas.removeEventListener('mousemove', scratch);
-            scratchCanvas.removeEventListener('touchmove', scratch);
-            scratchCanvas.removeEventListener('mouseup', endScratch);
-            scratchCanvas.removeEventListener('touchend', endScratch);
-
-            scratchCanvas.addEventListener('mousedown', startScratch);
-            scratchCanvas.addEventListener('touchstart', startScratch, { passive: false });
-            scratchCanvas.addEventListener('mousemove', scratch);
-            scratchCanvas.addEventListener('touchmove', scratch, { passive: false });
-            scratchCanvas.addEventListener('mouseup', endScratch);
-            scratchCanvas.addEventListener('touchend', endScratch);
-            scratchCanvas.addEventListener('mouseleave', endScratch);
-        }
-
-        function animateScratchMask() {
-            if (!scratchCtx || hasScratchedEnough) return;
-
-            // 1. Fill background with a deep gradient
-            const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
-            grad.addColorStop(0, '#2a1a2f'); // Dark purple
-            grad.addColorStop(0.5, '#1a0a15'); // Darker middle
-            grad.addColorStop(1, '#3a1a25'); // Slightly reddish
-            scratchCtx.fillStyle = grad;
-            scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-
-            // 2. Draw floating particles
-            scratchParticles.forEach(p => {
-                // Update position
-                p.x += p.vx;
-                p.y += p.vy;
-                p.rotation += p.rotSpeed;
-
-                // Wrap around edges smoothly
-                if (p.x < -50) p.x = scratchCanvas.width + 50;
-                if (p.x > scratchCanvas.width + 50) p.x = -50;
-                if (p.y < -50) p.y = scratchCanvas.height + 50;
-                if (p.y > scratchCanvas.height + 50) p.y = -50;
-
-                // Draw
-                scratchCtx.save();
-                scratchCtx.translate(p.x, p.y);
-                scratchCtx.rotate(p.rotation);
-                scratchCtx.globalAlpha = p.opacity;
-
-                if (p.isMainText) {
-                    // Draw the elegant 16.09 text
-                    scratchCtx.font = `${p.size}px "Caveat", cursive`;
-                    scratchCtx.fillStyle = '#ff9a9e';
-                    scratchCtx.textAlign = 'center';
-                    scratchCtx.textBaseline = 'middle';
-                    // Add a soft glow
-                    scratchCtx.shadowColor = 'rgba(255, 154, 158, 0.6)';
-                    scratchCtx.shadowBlur = 20;
-                    scratchCtx.fillText(p.emoji, 0, 0);
-                    scratchCtx.shadowBlur = 0; // Reset shadow
-                } else {
-                    // Draw emojis
-                    scratchCtx.font = `${p.size}px "Inter", sans-serif`;
-                    scratchCtx.textAlign = 'center';
-                    scratchCtx.textBaseline = 'middle';
-                    scratchCtx.fillText(p.emoji, 0, 0);
-                }
-                scratchCtx.restore();
-            });
-
-            // 3. Request next frame
-            animationFrameId = requestAnimationFrame(animateScratchMask);
-        }
-
-        function getEventPos(e) {
-            const rect = scratchCanvas.getBoundingClientRect();
-            let x, y;
-            if (e.touches && e.touches.length > 0) {
-                x = e.touches[0].clientX - rect.left;
-                y = e.touches[0].clientY - rect.top;
-            } else {
-                x = e.clientX - rect.left;
-                y = e.clientY - rect.top;
-            }
-            return { x, y };
-        }
-
-        function startScratch(e) {
-            if (hasScratchedEnough) return;
-            e.preventDefault();
-            isScratching = true;
-            document.getElementById('scratch-hint').style.display = 'none';
-            const pos = getEventPos(e);
-            scratchCtx.beginPath();
-            scratchCtx.moveTo(pos.x, pos.y);
-        }
-
-        function scratch(e) {
-            if (!isScratching || hasScratchedEnough) return;
-            e.preventDefault();
-            const pos = getEventPos(e);
-            
-            scratchCtx.globalCompositeOperation = 'destination-out';
-            scratchCtx.lineWidth = 50; // Wider brush for easier scratching
-            scratchCtx.lineCap = 'round';
-            scratchCtx.lineJoin = 'round';
-            
-            scratchCtx.lineTo(pos.x, pos.y);
-            scratchCtx.stroke();
-            scratchCtx.beginPath();
-            scratchCtx.moveTo(pos.x, pos.y);
-
-            // Check percentage
-            checkScratchPercentage();
-        }
-
-        function endScratch(e) {
-            if (e && e.cancelable) e.preventDefault();
-            isScratching = false;
-        }
-
-        function checkScratchPercentage() {
-            if (hasScratchedEnough) return;
-
-            const imageData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height);
-            const pixels = imageData.data;
-            let transparentPixels = 0;
-            const totalPixels = pixels.length / 4;
-
-            // Sample every 4th pixel for performance
-            for (let i = 3; i < pixels.length; i += 16) {
-                if (pixels[i] === 0) {
-                    transparentPixels++;
-                }
-            }
-
-            const sampleTotal = totalPixels / 4;
-            const percentage = (transparentPixels / sampleTotal) * 100;
-
-            // Trigger fade at 75%
-            if (percentage >= 75) {
-                hasScratchedEnough = true;
-                scratchCanvas.classList.add('fade-out');
-                document.getElementById('scratch-hint').style.display = 'none';
-                
-                // Stop animation to save CPU
-                if (animationFrameId) cancelAnimationFrame(animationFrameId);
-                
-                // Mark as read in DB
-                if (morningNoteData) {
-                    update(ref(db, 'morningNote'), { read: true });
-                }
-            }
-        }
-
-        window.openNote = function() {
-            if (morningNoteData && morningNoteData.unlockTime && Date.now() < morningNoteData.unlockTime) {
-                alert("This letter is encrypted and will unlock at 6:00 AM.");
-                return;
-            }
-
-            const dScreen = document.getElementById('dashboard-screen');
-            const nScreen = document.getElementById('note-screen');
-            dScreen.classList.add('slide-hidden'); 
-            
-            setTimeout(() => { 
-                dScreen.style.display = 'none'; 
-                nScreen.style.display = 'flex'; 
-                setTimeout(() => { 
-                    nScreen.classList.remove('slide-hidden'); 
-                    // Initialize the scratch card once the screen is visible
-                    setTimeout(initScratchCard, 100);
-                }, 50); 
-            }, 400); 
-        };
-
-        window.closeNote = function() {
-            const dScreen = document.getElementById('dashboard-screen');
-            const nScreen = document.getElementById('note-screen');
-            nScreen.classList.add('slide-hidden'); 
-            setTimeout(() => { 
-                nScreen.style.display = 'none'; 
-                dScreen.style.display = 'flex'; 
-                setTimeout(() => dScreen.classList.remove('slide-hidden'), 50); 
-            }, 400); 
-        };
-
-        // --- PROMISE ANIMATION LOGIC ---
         window.openEnvelope = function() {
             const envelope = document.getElementById("the-envelope");
             const openText = document.querySelector(".open-text");
@@ -1094,7 +948,6 @@
         });
 
         function recalcStreak() {
-            // Pure math calculation, NO LOCALSTORAGE.
             const validMsgs = currentMessages.filter(m => m.timestamp && m.timestamp >= streakAnchor);
             let mathStreak = 0;
             if (validMsgs.length > 0) {
@@ -1121,10 +974,7 @@
                     }
                 }
             }
-            
-            // Simply add the admin offset if it exists
-            let finalStreak = mathStreak + streakOffset;
-            document.getElementById('streak-count').innerText = finalStreak.toString();
+            document.getElementById('streak-count').innerText = (mathStreak + streakOffset).toString();
         }
 
         onValue(ref(db, 'settings/remoteLock'), (snapshot) => {
@@ -1446,6 +1296,7 @@
             document.getElementById('promise-screen').classList.add('slide-hidden');
             document.getElementById('write-screen').style.display = 'none'; 
             document.getElementById('write-screen').classList.add('slide-hidden');
+            document.getElementById('chapter02-overlay').classList.remove('active');
             
             document.getElementById('recap-intro').style.display = 'none';
             if(lightbox.classList.contains('active')) closeLightbox();
@@ -1471,6 +1322,144 @@
         document.addEventListener("visibilitychange", function() { if (document.visibilityState === 'hidden') window.triggerDestruct(); });
         window.addEventListener("pagehide", window.triggerDestruct);
         window.addEventListener("pageshow", function(e) { if (e.persisted) window.location.reload(); });
+
+
+        // --- NEW CHAPTER 02 LOGIC ---
+        window.openChapter02 = function() {
+            const overlay = document.getElementById('chapter02-overlay');
+            overlay.classList.add('active');
+            
+            // Reset scroll to top
+            overlay.scrollTop = 0;
+
+            // Trigger animations
+            setTimeout(() => {
+                startChapterTypewriter();
+                createChapterParticles();
+                
+                // Setup Slider
+                const slider = document.getElementById('chapter-slider');
+                const beforeBox = document.getElementById('chapter-before-box');
+                const sliderDivider = document.getElementById('chapter-slider-divider');
+                const sliderThumb = document.getElementById('chapter-slider-thumb');
+                const beforeLabel = document.getElementById('chapter-before-label');
+                
+                // Set slider image width on open
+                const sliderWrapper = document.querySelector('.chapter-slider-wrapper');
+                const beforeImgEl = document.getElementById('chapter-before-img-el');
+                if(sliderWrapper && beforeImgEl) {
+                    beforeImgEl.style.width = sliderWrapper.offsetWidth + 'px';
+                }
+
+                // Reset slider value
+                slider.value = 50;
+                beforeBox.style.width = "50%";
+                sliderDivider.style.left = "50%";
+                sliderThumb.style.left = "50%";
+                sliderThumb.style.opacity = '1';
+
+                slider.oninput = (e) => {
+                    let val = e.target.value;
+                    beforeBox.style.width = val + "%";
+                    sliderDivider.style.left = val + "%";
+                    sliderThumb.style.left = val + "%";
+                    
+                    if (val < 20) beforeLabel.style.opacity = '0';
+                    else beforeLabel.style.opacity = '1';
+                };
+
+                // Setup Intersection Observer for chapter reveals
+                const revealElements = document.querySelectorAll('#chapter02-overlay .chapter-reveal');
+                const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+                const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target); 
+                        }
+                    });
+                }, revealOptions);
+                revealElements.forEach(el => revealOnScroll.observe(el));
+
+            }, 100);
+        };
+
+        window.closeChapter02 = function() {
+            document.getElementById('chapter02-overlay').classList.remove('active');
+        };
+
+        // Chapter 02 Typewriter Logic
+        let chapterTypedTitle = false;
+        let chapterTypedSub = false;
+        function startChapterTypewriter() {
+            const titleText = "Chapter 02";
+            const subText = "60 days of us.";
+            const typeTitleEl = document.getElementById('chapter-type-title');
+            const typeSubEl = document.getElementById('chapter-type-sub');
+            const scrollHint = document.getElementById('chapter-scroll-hint');
+
+            if(!chapterTypedTitle) {
+                typeTitleEl.innerHTML = "";
+                typeSubEl.innerHTML = "";
+                let i = 0;
+                function typeTitle() {
+                    if (i < titleText.length) {
+                        typeTitleEl.innerHTML += titleText.charAt(i);
+                        i++;
+                        setTimeout(typeTitle, 120);
+                    } else {
+                        typeTitleEl.classList.remove('chapter-cursor');
+                        typeSubEl.classList.add('chapter-cursor');
+                        setTimeout(typeSub, 500); 
+                    }
+                }
+                let j = 0;
+                function typeSub() {
+                    if (j < subText.length) {
+                        typeSubEl.innerHTML += subText.charAt(j);
+                        j++;
+                        setTimeout(typeSub, 80);
+                    } else {
+                        typeSubEl.classList.remove('chapter-cursor');
+                        scrollHint.classList.add('show-hint');
+                        chapterTypedTitle = true;
+                        chapterTypedSub = true;
+                    }
+                }
+                setTimeout(typeTitle, 500);
+            } else {
+                typeTitleEl.innerHTML = titleText;
+                typeSubEl.innerHTML = subText;
+                typeTitleEl.classList.remove('chapter-cursor');
+                typeSubEl.classList.remove('chapter-cursor');
+                scrollHint.classList.add('show-hint');
+            }
+        }
+
+        // Chapter 02 Particle Logic
+        let chapterParticlesCreated = false;
+        function createChapterParticles() {
+            if(chapterParticlesCreated) return;
+            chapterParticlesCreated = true;
+            const container = document.getElementById('chapter-particles');
+            const particleCount = 25; 
+            for (let i = 0; i < particleCount; i++) {
+                let particle = document.createElement('div');
+                particle.className = 'chapter-particle';
+                let size = Math.random() * 4 + 2; 
+                let left = Math.random() * 100; 
+                let duration = Math.random() * 15 + 15; 
+                let delay = Math.random() * 15; 
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}vw`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
 
     </script>
 </body>
