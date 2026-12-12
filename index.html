@@ -3,358 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chapter 03 — 1/4 Year (Scroll Cinema Prototype)</title>
+    <title>Chapter 03 — 1/4 Year (Audio-Reactive Prototype)</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
 
         body {
-            background: #050508;
+            background: #06050a;
             color: #fff;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
             overflow-x: hidden;
         }
 
-        /* Subtle Top Scroll Progress Hairline */
-        .scroll-progress-bar {
+        /* Beat-Reactive Ambient Halo */
+        .beat-halo {
             position: fixed;
-            top: 0;
-            left: 0;
-            height: 2.5px;
-            width: 0%;
-            background: linear-gradient(90deg, #f6e58d, #ff9a9e);
-            z-index: 100;
-            box-shadow: 0 0 10px rgba(246, 229, 141, 0.7);
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(246, 229, 141, 0.16), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(255, 110, 145, 0.18), transparent 60%),
+                #06050a;
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.12s ease-out, opacity 0.12s ease-out;
+        }
+
+        .ch3-shell {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100dvh;
+            position: relative;
+            z-index: 2;
+            padding: 30px 22px 95px;
+        }
+
+        /* Header */
+        .top-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .quarter-badge {
+            display: inline-block;
+            font-size: 0.66rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #f6e58d;
+            border: 1px solid rgba(246, 229, 141, 0.32);
+            background: rgba(246, 229, 141, 0.06);
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .top-header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.6rem;
+            line-height: 0.95;
+            color: #fff;
+            text-shadow: 0 4px 25px rgba(246, 229, 141, 0.25);
+        }
+
+        .top-header p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: #ff9a9e;
+            margin-top: 5px;
         }
 
         /* =========================================================
-           ACT 1: STICKY HERO ZOOM (APPLE-STYLE "1/4 YEAR" PORTAL)
+           AUDIO-REACTIVE VISUALIZER STAGE ("WAYAH.M4A")
            ========================================================= */
-        .hero-scroll-track {
-            height: 220vh;
+        .audio-stage-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(246, 229, 141, 0.26);
+            border-radius: 30px;
+            padding: 24px 20px 26px;
+            backdrop-filter: blur(22px);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75);
+            margin-bottom: 34px;
             position: relative;
+            overflow: hidden;
         }
 
-        .hero-sticky {
-            position: sticky;
-            top: 0;
-            height: 100dvh;
-            width: 100%;
-            overflow: hidden;
+        /* Circular Beat Visualizer + Center Photo Disc */
+        .visualizer-wrap {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 50% 45%, #16111c 0%, #050508 75%);
         }
 
-        .hero-bg-photo {
+        #radial-canvas {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transform: scale(1.18);
-            filter: brightness(0.45) saturate(1.15);
-            will-change: opacity, transform;
-        }
-
-        .hero-gradient-mask {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, transparent 15%, #050508 95%);
-            z-index: 2;
+            width: 250px;
+            height: 250px;
             pointer-events: none;
         }
 
-        .hero-centerpiece {
+        .center-disc {
+            width: 142px;
+            height: 142px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(246, 229, 141, 0.65);
+            box-shadow: 0 0 35px rgba(246, 229, 141, 0.28);
             position: relative;
-            z-index: 5;
-            text-align: center;
-            padding: 0 24px;
-            will-change: transform, opacity;
+            z-index: 4;
+            transition: transform 0.1s ease-out;
         }
 
-        .hero-kicker {
-            font-size: 0.7rem;
-            letter-spacing: 4.5px;
-            text-transform: uppercase;
-            color: #f6e58d;
-            margin-bottom: 14px;
+        .center-disc img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.6s ease;
         }
 
-        .hero-big-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5rem;
-            font-weight: 600;
-            line-height: 0.92;
-            background: linear-gradient(135deg, #ffffff 20%, #f6e58d 65%, #ff9a9e 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        .hero-script-sub {
-            font-family: 'Caveat', cursive;
-            font-size: 2.3rem;
-            color: #fff;
-            margin-top: 10px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
-        }
-
-        .scroll-cue {
+        .disc-pin {
             position: absolute;
-            bottom: 34px;
+            top: 50%;
             left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
+            width: 18px;
+            height: 18px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: #06050a;
+            border: 2px solid #f6e58d;
+            z-index: 5;
+        }
+
+        /* Live Beat-Synced Caption / Lyric Box */
+        .synced-caption-box {
+            min-height: 68px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            font-size: 0.65rem;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10px;
+            margin-bottom: 18px;
+        }
+
+        .synced-kicker {
+            font-size: 0.62rem;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: rgba(246, 229, 141, 0.75);
-            animation: cuePulse 2s infinite ease-in-out;
+            color: #f6e58d;
+            margin-bottom: 4px;
         }
 
-        .scroll-cue-line {
-            width: 1px;
-            height: 32px;
-            background: linear-gradient(to bottom, #f6e58d, transparent);
+        .synced-line {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: #fff;
+            line-height: 1.45;
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
-        @keyframes cuePulse {
-            0%, 100% { opacity: 0.45; transform: translate(-50%, 0); }
-            50% { opacity: 1; transform: translate(-50%, 6px); }
-        }
-
-        /* =========================================================
-           ACT 2: STICKY CROSS-DISSOLVE TIMELINE (3 MONTHS IN MOTION)
-           ========================================================= */
-        .timeline-scroll-track {
-            height: 340vh;
-            position: relative;
-        }
-
-        .timeline-sticky {
-            position: sticky;
-            top: 0;
-            height: 100dvh;
-            width: 100%;
-            overflow: hidden;
+        /* Player Controls & Scrubber */
+        .scrubber-row {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            background: #050508;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
-        /* Full-bleed cross-fading media layers */
-        .scene-media {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transform: scale(1.08);
-            transition: opacity 0.65s ease, transform 1.2s ease-out;
-            filter: brightness(0.68);
-        }
-
-        .scene-media.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .scene-vignette {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(5, 5, 8, 0.75) 0%,
-                rgba(5, 5, 8, 0.1) 35%,
-                rgba(5, 5, 8, 0.55) 68%,
-                rgba(5, 5, 8, 0.98) 100%
-            );
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* Top Chapter Pill Indicator */
-        .scene-indicator {
-            position: absolute;
-            top: 26px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            display: flex;
-            gap: 8px;
-            background: rgba(10, 10, 15, 0.55);
-            backdrop-filter: blur(12px);
-            padding: 8px 14px;
-            border-radius: 99px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .scene-dot {
-            width: 22px;
-            height: 3px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.22);
-            transition: background 0.35s ease, width 0.35s ease;
-        }
-
-        .scene-dot.active {
+        .time-lbl {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-variant-numeric: tabular-nums;
             width: 34px;
-            background: #f6e58d;
         }
 
-        /* Bottom Caption Stage */
-        .scene-captions {
-            position: relative;
-            z-index: 10;
-            max-width: 420px;
+        .progress-track {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 99px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f6e58d, #ff9a9e);
+            border-radius: 99px;
+        }
+
+        .play-trigger {
             width: 100%;
-            margin: 0 auto;
-            padding: 0 24px 54px;
-            min-height: 230px;
-        }
-
-        .caption-block {
-            position: absolute;
-            left: 24px;
-            right: 24px;
-            bottom: 54px;
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none;
-        }
-
-        .caption-block.active {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .cap-date {
-            font-size: 0.68rem;
-            letter-spacing: 3.5px;
-            text-transform: uppercase;
-            color: #f6e58d;
-            margin-bottom: 6px;
-        }
-
-        .cap-title {
-            font-family: 'Caveat', cursive;
-            font-size: 2.9rem;
+            padding: 13px;
+            border-radius: 16px;
+            border: 1px solid rgba(246, 229, 141, 0.4);
+            background: linear-gradient(135deg, rgba(246, 229, 141, 0.2), rgba(255, 154, 158, 0.14));
             color: #fff;
-            line-height: 1.05;
-            margin-bottom: 10px;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
         }
 
-        .cap-text {
-            font-size: 0.96rem;
-            line-height: 1.72;
-            color: rgba(255, 255, 255, 0.88);
-            font-weight: 300;
+        .play-trigger i {
+            color: #f6e58d;
         }
 
         /* =========================================================
-           ACT 3: FULL-BLEED VIDEO EXPANSION + LINE-BY-LINE LETTER
+           1/4 YEAR LETTER CARD
            ========================================================= */
-        .finale-section {
-            position: relative;
-            z-index: 15;
-            background: #050508;
-            padding: 40px 20px 100px;
-            max-width: 440px;
-            margin: 0 auto;
-        }
-
-        /* Expanding Cinema Video Card */
-        .cinema-video-frame {
-            width: 100%;
-            height: 410px;
-            border-radius: 26px;
-            overflow: hidden;
-            border: 1px solid rgba(246, 229, 141, 0.28);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
-            margin-bottom: 52px;
-            transform: scale(0.88);
-            opacity: 0.55;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
-            position: relative;
-        }
-
-        .cinema-video-frame.expanded {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        .cinema-video-frame video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .video-overlay-tag {
-            position: absolute;
-            bottom: 16px;
-            left: 16px;
-            background: rgba(5, 5, 8, 0.65);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(246, 229, 141, 0.3);
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 0.68rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #f6e58d;
-        }
-
-        /* Line-by-Line Scroll-Lit Letter */
-        .letter-header {
-            text-align: center;
-            margin-bottom: 34px;
-        }
-
-        .letter-header .badge {
-            display: inline-block;
-            font-size: 0.66rem;
-            letter-spacing: 3.5px;
-            text-transform: uppercase;
-            color: #f6e58d;
-            border: 1px solid rgba(246, 229, 141, 0.3);
-            padding: 5px 14px;
-            border-radius: 99px;
-            margin-bottom: 12px;
-        }
-
-        .letter-header h2 {
-            font-family: 'Caveat', cursive;
-            font-size: 3.6rem;
-            color: #fff;
-            line-height: 0.95;
-        }
-
-        .scroll-letter-body {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
-            border: 1px solid rgba(246, 229, 141, 0.2);
+        .quarter-letter {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(246, 229, 141, 0.22);
             border-radius: 28px;
-            padding: 34px 24px;
+            padding: 32px 24px;
             backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
             position: relative;
         }
 
-        .scroll-letter-body::before {
+        .quarter-letter::before {
             content: '';
             position: absolute;
             top: 0;
@@ -364,223 +247,248 @@
             background: linear-gradient(90deg, transparent, #f6e58d, transparent);
         }
 
-        .lit-line {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            line-height: 1.75;
-            color: rgba(255, 255, 255, 0.22);
-            margin-bottom: 22px;
-            transition: color 0.55s ease, transform 0.55s ease, text-shadow 0.55s ease;
-            transform: translateY(6px);
-        }
-
-        .lit-line.illuminated {
-            color: #ffffff;
-            transform: translateY(0);
-            text-shadow: 0 2px 18px rgba(246, 229, 141, 0.16);
-        }
-
-        .lit-sign {
-            font-family: 'Caveat', cursive;
-            font-size: 2.6rem;
-            color: rgba(246, 229, 141, 0.25);
-            text-align: right;
-            margin-top: 14px;
-            transition: color 0.6s ease, transform 0.6s ease;
-            transform: translateY(8px);
-        }
-
-        .lit-sign.illuminated {
-            color: #f6e58d;
-            transform: translateY(0);
-        }
-
-        .next-milestone-pill {
-            margin-top: 38px;
-            text-align: center;
-            padding: 16px;
-            border-radius: 20px;
-            background: rgba(246, 229, 141, 0.06);
-            border: 1px solid rgba(246, 229, 141, 0.22);
-            font-size: 0.72rem;
-            letter-spacing: 3px;
+        .letter-kicker {
+            font-size: 0.66rem;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             color: #f6e58d;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .quarter-letter p {
+            font-size: 0.96rem;
+            line-height: 1.88;
+            color: #ececec;
+            font-weight: 300;
+            margin-bottom: 18px;
+        }
+
+        .quarter-sign {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #f6e58d;
+            text-align: right;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
-    <div class="scroll-progress-bar" id="progress-bar"></div>
+    <div class="beat-halo" id="beat-halo"></div>
 
-    <!-- =========================================================
-         ACT 1: APPLE-STYLE SCROLL ZOOM PORTAL
-         ========================================================= -->
-    <section class="hero-scroll-track" id="hero-track">
-        <div class="hero-sticky">
-            <img src="photo12.jpg" class="hero-bg-photo" id="hero-photo" alt="90 Days">
-            <div class="hero-gradient-mask"></div>
+    <!-- Real Audio Element wired to your existing track -->
+    <audio id="wayah-audio" src="wayah.m4a" preload="auto" loop></audio>
 
-            <div class="hero-centerpiece" id="hero-text">
-                <div class="hero-kicker">16.09.2026 — 16.12.2026</div>
-                <div class="hero-big-title">1/4 YEAR</div>
-                <div class="hero-script-sub">Chapter 03 • 90 Days of Us</div>
-            </div>
-
-            <div class="scroll-cue" id="scroll-cue">
-                <span>Scroll Slowly</span>
-                <div class="scroll-cue-line"></div>
-            </div>
+    <div class="ch3-shell">
+        <div class="top-header">
+            <div class="quarter-badge">16.09 — 16.12 • 1/4 Year</div>
+            <h1>Chapter 03</h1>
+            <p>90 days on repeat with you.</p>
         </div>
-    </section>
 
-    <!-- =========================================================
-         ACT 2: SCROLL-DRIVEN FULL-BLEED MEMORY CROSS-DISSOLVE
-         ========================================================= -->
-    <section class="timeline-scroll-track" id="timeline-track">
-        <div class="timeline-sticky">
-            <!-- Fullscreen Photos that dissolve as you scroll -->
-            <img src="photo1.jpg" class="scene-media active" id="scene-img-0" alt="Scene 1">
-            <img src="photo4.jpg" class="scene-media" id="scene-img-1" alt="Scene 2">
-            <img src="flowers.jpg" class="scene-media" id="scene-img-2" alt="Scene 3">
-            <img src="photo9.jpg" class="scene-media" id="scene-img-3" alt="Scene 4">
-            <div class="scene-vignette"></div>
-
-            <!-- Progress Dashes -->
-            <div class="scene-indicator">
-                <div class="scene-dot active" id="dot-0"></div>
-                <div class="scene-dot" id="dot-1"></div>
-                <div class="scene-dot" id="dot-2"></div>
-                <div class="scene-dot" id="dot-3"></div>
-            </div>
-
-            <!-- Synchronized Captions -->
-            <div class="scene-captions">
-                <div class="caption-block active" id="cap-0">
-                    <div class="cap-date">16.09.2026 • Day 01</div>
-                    <div class="cap-title">Where It All Began</div>
-                    <p class="cap-text">From crushing on you since Grade 10 to finally calling you mine—the exact moment everything changed.</p>
-                </div>
-
-                <div class="caption-block" id="cap-1">
-                    <div class="cap-date">Every Morning • Grade 12</div>
-                    <div class="cap-title">The Best Part of School</div>
-                    <p class="cap-text">Seeing your smile first thing in the morning turns even the most stressful days into my favorite memories.</p>
-                </div>
-
-                <div class="caption-block" id="cap-2">
-                    <div class="cap-date">2,160 Hours Together</div>
-                    <div class="cap-title">Closer Every Week</div>
-                    <p class="cap-text">90 days of inside jokes, quiet moments, and falling harder for you than I ever thought possible.</p>
-                </div>
-
-                <div class="caption-block" id="cap-3">
-                    <div class="cap-date">16.12.2026 • Quarter 01</div>
-                    <div class="cap-title">One Quarter Down</div>
-                    <p class="cap-text">Three whole months complete—closing our opening trilogy and stepping into what's next.</p>
+        <!-- Audio-Reactive Waveform Player -->
+        <div class="audio-stage-card">
+            <div class="visualizer-wrap">
+                <canvas id="radial-canvas" width="250" height="250"></canvas>
+                <div class="center-disc" id="center-disc">
+                    <img src="photo1.jpg" id="disc-photo" alt="Us">
+                    <div class="disc-pin"></div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- =========================================================
-         ACT 3: EXPANDING VIDEO + SCROLL-ILLUMINATED LETTER
-         ========================================================= -->
-    <section class="finale-section">
-        <div class="cinema-video-frame" id="cinema-video">
-            <video src="video1.mp4" autoplay loop muted playsinline></video>
-            <div class="video-overlay-tag">90 Days • Core Memory</div>
-        </div>
+            <div class="synced-caption-box">
+                <div class="synced-kicker" id="synced-kicker">Soundtrack • Wayah</div>
+                <div class="synced-line" id="synced-line">"Press play to feel 90 days in motion..."</div>
+            </div>
 
-        <div class="letter-header">
-            <div class="badge">Chapter 03 • Trilogy Finale</div>
-            <h2>For You, Lara</h2>
-        </div>
+            <div class="scrubber-row">
+                <span class="time-lbl" id="cur-time">0:00</span>
+                <div class="progress-track" id="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="time-lbl" id="dur-time">0:00</span>
+            </div>
 
-        <div class="scroll-letter-body">
-            <p class="lit-line">Happy 3 months yhabebteee ❤️ 90 days—a full quarter of a year since 16.09—and every single month with you makes me more grateful that you're mine.</p>
-            <p class="lit-line">Even with all the Grade 12 pressure and busy days, just seeing you at school, laughing with you, and having you beside me makes everything feel effortless.</p>
-            <p class="lit-line">You're my calm, my best friend, and my favorite person in this entire world.</p>
-            <p class="lit-line">This closes our first trilogy of chapters—and the next chapter unlocks at 1/2 a year. Until then, every day with you is already my favorite story yrouhy.</p>
-            <div class="lit-sign">Forever yours,<br>Mohamed</div>
+            <button class="play-trigger" id="play-btn" onclick="toggleAudio()">
+                <i class="fa-solid fa-play" id="play-icon"></i>
+                <span id="play-label">Play Chapter 03 Mix</span>
+            </button>
         </div>
 
-        <div class="next-milestone-pill">
-            Quarter 01 Complete • Next Chapter: 1/2 Year (16.03.2027)
+        <!-- 1/4 Year Letter -->
+        <div class="quarter-letter">
+            <div class="letter-kicker">Quarter 01 Complete • Next Stop: 1/2 Year</div>
+            <p>Happy 3 months yhabebteee ❤️ 90 days—a full quarter of a year since 16.09—and honestly every single month with you makes me more grateful that you're mine.</p>
+            <p>Even with all the Grade 12 pressure and busy days, just seeing you at school, laughing with you, and having you beside me makes everything feel effortless. You're my calm, my best friend, and my favorite person in this entire world.</p>
+            <p>This closes our first trilogy of chapters—and the next chapter unlocks at 1/2 a year. Until then, every single day with you is already my favorite story yrouhy.</p>
+            <div class="quarter-sign">Forever yours,<br>Mohamed</div>
         </div>
-    </section>
+    </div>
 
     <script>
-        const progressBar = document.getElementById('progress-bar');
-        const heroTrack = document.getElementById('hero-track');
-        const heroText = document.getElementById('hero-text');
-        const heroPhoto = document.getElementById('hero-photo');
-        const scrollCue = document.getElementById('scroll-cue');
+        const audio = document.getElementById('wayah-audio');
+        const playBtn = document.getElementById('play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const playLabel = document.getElementById('play-label');
+        const progressFill = document.getElementById('progress-fill');
+        const progressTrack = document.getElementById('progress-track');
+        const curTimeEl = document.getElementById('cur-time');
+        const durTimeEl = document.getElementById('dur-time');
 
-        const timelineTrack = document.getElementById('timeline-track');
-        const sceneImgs = [0, 1, 2, 3].map(i => document.getElementById(`scene-img-${i}`));
-        const sceneCaps = [0, 1, 2, 3].map(i => document.getElementById(`cap-${i}`));
-        const sceneDots = [0, 1, 2, 3].map(i => document.getElementById(`dot-${i}`));
+        const centerDisc = document.getElementById('center-disc');
+        const discPhoto = document.getElementById('disc-photo');
+        const beatHalo = document.getElementById('beat-halo');
+        const syncedKicker = document.getElementById('synced-kicker');
+        const syncedLine = document.getElementById('synced-line');
 
-        const cinemaVideo = document.getElementById('cinema-video');
-        const litLines = document.querySelectorAll('.lit-line, .lit-sign');
+        const canvas = document.getElementById('radial-canvas');
+        const ctx = canvas.getContext('2d');
 
-        let activeScene = 0;
+        /* Timed Memory Moments synced to playback */
+        const timedMoments = [
+            { photo: 'photo1.jpg', kicker: '16.09.2026 • Day 01', line: '"Where crushing on you since Grade 10 finally became real."' },
+            { photo: 'photo4.jpg', kicker: 'Every Morning', line: '"Seeing your smile at school still beats everything else."' },
+            { photo: 'flowers.jpg', kicker: '2,160 Hours', line: '"Three whole months—and I still fall harder every single week."' },
+            { photo: 'photo9.jpg', kicker: 'Our Chaos & Calm', line: '"My best friend, my safe place, and my favorite person."' },
+            { photo: 'photo12.jpg', kicker: '16.12.2026 • 1/4 Year', line: '"Quarter 01 complete. Next stop: 1/2 a year yhabebte."' }
+        ];
 
-        function onScroll() {
-            const scrollTop = window.scrollY;
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            progressBar.style.width = `${(scrollTop / maxScroll) * 100}%`;
+        let audioCtx = null;
+        let analyser = null;
+        let dataArray = null;
+        let isPlaying = false;
+        let discAngle = 0;
+        let lastMomentIdx = -1;
 
-            /* 1. Hero Sticky Portal Math */
-            const heroRect = heroTrack.getBoundingClientRect();
-            const heroTravel = heroTrack.offsetHeight - window.innerHeight;
-            if (heroTravel > 0) {
-                const heroProg = Math.min(1, Math.max(0, -heroRect.top / heroTravel));
-                // Scale up "1/4 YEAR" title as user scrolls & fade in background photo
-                const textScale = 1 + heroProg * 0.55;
-                const textOpacity = 1 - Math.max(0, (heroProg - 0.55) * 2.2);
-                heroText.style.transform = `scale(${textScale})`;
-                heroText.style.opacity = textOpacity;
-
-                heroPhoto.style.opacity = Math.min(0.85, heroProg * 1.4);
-                heroPhoto.style.transform = `scale(${1.18 - heroProg * 0.18})`;
-
-                scrollCue.style.opacity = Math.max(0, 1 - heroProg * 5);
-            }
-
-            /* 2. Timeline Cross-Dissolve Math */
-            const tlRect = timelineTrack.getBoundingClientRect();
-            const tlTravel = timelineTrack.offsetHeight - window.innerHeight;
-            if (tlTravel > 0 && tlRect.top <= 0 && tlRect.bottom >= window.innerHeight) {
-                const tlProg = Math.min(0.999, Math.max(0, -tlRect.top / tlTravel));
-                const nextScene = Math.floor(tlProg * 4);
-                if (nextScene !== activeScene) {
-                    activeScene = nextScene;
-                    sceneImgs.forEach((img, idx) => img.classList.toggle('active', idx === activeScene));
-                    sceneCaps.forEach((cap, idx) => cap.classList.toggle('active', idx === activeScene));
-                    sceneDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeScene));
-                }
-            }
-
-            /* 3. Expanding Video & Line-by-Line Letter Illumination */
-            const vidRect = cinemaVideo.getBoundingClientRect();
-            if (vidRect.top < window.innerHeight * 0.8) {
-                cinemaVideo.classList.add('expanded');
-            }
-
-            const triggerPoint = window.innerHeight * 0.72;
-            litLines.forEach(line => {
-                const rect = line.getBoundingClientRect();
-                if (rect.top < triggerPoint) {
-                    line.classList.add('illuminated');
-                } else {
-                    line.classList.remove('illuminated');
-                }
-            });
+        function setupWebAudio() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            const source = audioCtx.createMediaElementSource(audio);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 128;
+            source.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
         }
 
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
+        function toggleAudio() {
+            setupWebAudio();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    playIcon.className = 'fa-solid fa-pause';
+                    playLabel.innerText = 'Pause Track';
+                }).catch(() => {
+                    // Fallback animation mode if wayah.m4a isn't in same folder during preview
+                    isPlaying = !isPlaying;
+                    playIcon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                    playLabel.innerText = isPlaying ? 'Pause Visualizer' : 'Play Chapter 03 Mix';
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                playIcon.className = 'fa-solid fa-play';
+                playLabel.innerText = 'Play Chapter 03 Mix';
+            }
+        }
+
+        function formatSec(sec) {
+            if (!isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+            durTimeEl.innerText = formatSec(audio.duration);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            curTimeEl.innerText = formatSec(audio.currentTime);
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = `${pct}%`;
+
+                const mIdx = Math.min(
+                    timedMoments.length - 1,
+                    Math.floor((audio.currentTime / audio.duration) * timedMoments.length)
+                );
+                if (mIdx !== lastMomentIdx) {
+                    lastMomentIdx = mIdx;
+                    const m = timedMoments[mIdx];
+                    discPhoto.style.opacity = '0.35';
+                    setTimeout(() => {
+                        discPhoto.src = m.photo;
+                        discPhoto.style.opacity = '1';
+                    }, 220);
+                    syncedKicker.innerText = m.kicker;
+                    syncedLine.innerText = m.line;
+                }
+            }
+        });
+
+        progressTrack.addEventListener('click', (e) => {
+            if (!audio.duration) return;
+            const rect = progressTrack.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = ratio * audio.duration;
+        });
+
+        /* Real-Time Radial Frequency Ring Renderer */
+        function renderVisualizer(time) {
+            ctx.clearRect(0, 0, 250, 250);
+            const cx = 125;
+            const cy = 125;
+            const baseR = 76;
+            const bars = 48;
+
+            let bassEnergy = 0;
+            if (analyser && isPlaying) {
+                analyser.getByteFrequencyData(dataArray);
+                bassEnergy = (dataArray[1] + dataArray[2] + dataArray[3]) / (3 * 255);
+            } else if (isPlaying) {
+                bassEnergy = 0.35 + Math.sin(time * 0.008) * 0.25;
+            }
+
+            // Pulse disc & ambient background on bass hits
+            const pulseScale = 1 + bassEnergy * 0.09;
+            if (isPlaying) discAngle += 0.35 + bassEnergy * 0.6;
+            centerDisc.style.transform = `scale(${pulseScale}) rotate(${discAngle}deg)`;
+            beatHalo.style.transform = `scale(${1 + bassEnergy * 0.08})`;
+
+            for (let i = 0; i < bars; i++) {
+                const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
+                let amp = 4;
+
+                if (analyser && isPlaying) {
+                    const bin = dataArray[i % 32] || 0;
+                    amp = 4 + (bin / 255) * 34;
+                } else if (isPlaying) {
+                    amp = 6 + Math.abs(Math.sin(time * 0.006 + i * 0.4)) * 22;
+                }
+
+                const x1 = cx + Math.cos(angle) * baseR;
+                const y1 = cy + Math.sin(angle) * baseR;
+                const x2 = cx + Math.cos(angle) * (baseR + amp);
+                const y2 = cy + Math.sin(angle) * (baseR + amp);
+
+                ctx.strokeStyle = i % 2 === 0 ? 'rgba(246, 229, 141, 0.85)' : 'rgba(255, 154, 158, 0.8)';
+                ctx.lineWidth = 2.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(renderVisualizer);
+        }
+        requestAnimationFrame(renderVisualizer);
     </script>
 </body>
 </html>
