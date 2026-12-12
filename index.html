@@ -3,538 +3,584 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chapter 03 — 1/4 Year (3D Orbit Prototype)</title>
+    <title>Chapter 03 — 1/4 Year (Scroll Cinema Prototype)</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
-            background: #06060a;
+            background: #050508;
             color: #fff;
-            min-height: 100dvh;
-            display: flex;
-            justify-content: center;
             overflow-x: hidden;
         }
 
-        .ambient-bg {
+        /* Subtle Top Scroll Progress Hairline */
+        .scroll-progress-bar {
             position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(circle at 50% 28%, rgba(246, 229, 141, 0.16), transparent 55%),
-                radial-gradient(circle at 80% 80%, rgba(185, 45, 90, 0.2), transparent 60%),
-                #06060a;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .ch3-shell {
-            width: 100%;
-            max-width: 420px;
-            min-height: 100dvh;
-            position: relative;
-            z-index: 2;
-            padding: 28px 20px 90px;
-        }
-
-        /* Header */
-        .top-header {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .quarter-badge {
-            display: inline-block;
-            font-size: 0.66rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #f6e58d;
-            border: 1px solid rgba(246, 229, 141, 0.32);
-            background: rgba(246, 229, 141, 0.06);
-            padding: 5px 14px;
-            border-radius: 99px;
-            margin-bottom: 10px;
-        }
-
-        .top-header h1 {
-            font-family: 'Caveat', cursive;
-            font-size: 3.5rem;
-            line-height: 0.95;
-            color: #fff;
-            text-shadow: 0 4px 25px rgba(246, 229, 141, 0.25);
-        }
-
-        .top-header p {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 0.98rem;
-            color: #ff9a9e;
-            margin-top: 4px;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #f6e58d, #ff9a9e);
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(246, 229, 141, 0.7);
         }
 
         /* =========================================================
-           3D TOUCH-PHYSICS PHOTO ORBIT STAGE
+           ACT 1: STICKY HERO ZOOM (APPLE-STYLE "1/4 YEAR" PORTAL)
            ========================================================= */
-        .orbit-viewport {
+        .hero-scroll-track {
+            height: 220vh;
             position: relative;
+        }
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100dvh;
             width: 100%;
-            height: 390px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 950px;
-            touch-action: none;
-            cursor: grab;
-            margin: 6px 0 12px;
-        }
-
-        .orbit-viewport:active {
-            cursor: grabbing;
-        }
-
-        /* Glowing Core Ring in Center of Orbit */
-        .orbit-core {
-            position: absolute;
-            width: 135px;
-            height: 135px;
-            border-radius: 50%;
-            border: 1px solid rgba(246, 229, 141, 0.22);
-            background: radial-gradient(circle, rgba(246, 229, 141, 0.12) 0%, transparent 72%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            pointer-events: none;
-            box-shadow: 0 0 45px rgba(246, 229, 141, 0.14);
-        }
-
-        .orbit-core .big-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.3rem;
-            font-weight: 600;
-            color: #f6e58d;
-            line-height: 1;
-        }
-
-        .orbit-core .sub-lbl {
-            font-size: 0.58rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.65);
-            margin-top: 4px;
-        }
-
-        /* 3D Sphere Container */
-        .sphere-stage {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-        }
-
-        .orbit-node {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 86px;
-            height: 108px;
-            margin-left: -43px;
-            margin-top: -54px;
-            border-radius: 16px;
             overflow: hidden;
-            border: 1.5px solid rgba(246, 229, 141, 0.45);
-            background: #111;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
-            cursor: pointer;
-            will-change: transform, opacity;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 45%, #16111c 0%, #050508 75%);
         }
 
-        .orbit-node img,
-        .orbit-node video {
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            pointer-events: none;
+            opacity: 0;
+            transform: scale(1.18);
+            filter: brightness(0.45) saturate(1.15);
+            will-change: opacity, transform;
         }
 
-        .orbit-node .node-tag {
+        .hero-gradient-mask {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 14px 6px 5px;
-            background: linear-gradient(to top, rgba(0,0,0,0.88), transparent);
-            font-size: 0.6rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #f6e58d;
-            text-align: center;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 15%, #050508 95%);
+            z-index: 2;
             pointer-events: none;
         }
 
-        .orbit-hint {
-            text-align: center;
-            font-size: 0.7rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: rgba(246, 229, 141, 0.7);
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        /* =========================================================
-           1/4 YEAR LETTER CARD BELOW ORBIT
-           ========================================================= */
-        .quarter-letter {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-            border: 1px solid rgba(246, 229, 141, 0.24);
-            border-radius: 28px;
-            padding: 32px 24px;
-            backdrop-filter: blur(22px);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        .hero-centerpiece {
             position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 0 24px;
+            will-change: transform, opacity;
         }
 
-        .quarter-letter::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 12%;
-            width: 76%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #f6e58d, transparent);
-        }
-
-        .letter-kicker {
-            font-size: 0.66rem;
-            letter-spacing: 3.5px;
+        .hero-kicker {
+            font-size: 0.7rem;
+            letter-spacing: 4.5px;
             text-transform: uppercase;
             color: #f6e58d;
             margin-bottom: 14px;
-            text-align: center;
         }
 
-        .quarter-letter p {
-            font-size: 0.96rem;
-            line-height: 1.88;
-            color: #ececec;
-            font-weight: 300;
-            margin-bottom: 18px;
+        .hero-big-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            line-height: 0.92;
+            background: linear-gradient(135deg, #ffffff 20%, #f6e58d 65%, #ff9a9e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
         }
 
-        .quarter-sign {
+        .hero-script-sub {
             font-family: 'Caveat', cursive;
-            font-size: 2.5rem;
-            color: #f6e58d;
-            text-align: right;
+            font-size: 2.3rem;
+            color: #fff;
             margin-top: 10px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(246, 229, 141, 0.75);
+            animation: cuePulse 2s infinite ease-in-out;
+        }
+
+        .scroll-cue-line {
+            width: 1px;
+            height: 32px;
+            background: linear-gradient(to bottom, #f6e58d, transparent);
+        }
+
+        @keyframes cuePulse {
+            0%, 100% { opacity: 0.45; transform: translate(-50%, 0); }
+            50% { opacity: 1; transform: translate(-50%, 6px); }
         }
 
         /* =========================================================
-           3D ZOOM-TO-CAMERA MEMORY MODAL
+           ACT 2: STICKY CROSS-DISSOLVE TIMELINE (3 MONTHS IN MOTION)
            ========================================================= */
-        .zoom-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 5, 9, 0.88);
-            backdrop-filter: blur(16px);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease;
+        .timeline-scroll-track {
+            height: 340vh;
+            position: relative;
         }
 
-        .zoom-modal.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .zoom-card {
+        .timeline-sticky {
+            position: sticky;
+            top: 0;
+            height: 100dvh;
             width: 100%;
-            max-width: 350px;
-            background: linear-gradient(165deg, rgba(25, 22, 34, 0.96), rgba(10, 9, 16, 0.98));
-            border: 1px solid rgba(246, 229, 141, 0.35);
-            border-radius: 26px;
-            padding: 18px 18px 24px;
-            box-shadow: 0 30px 75px rgba(0, 0, 0, 0.85), 0 0 40px rgba(246, 229, 141, 0.15);
-            transform: scale(0.75) translateZ(-120px);
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-            text-align: center;
-        }
-
-        .zoom-modal.open .zoom-card {
-            transform: scale(1) translateZ(0);
-        }
-
-        .zoom-media {
-            width: 100%;
-            height: 290px;
-            border-radius: 18px;
             overflow: hidden;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: #050508;
         }
 
-        .zoom-media img,
-        .zoom-media video {
+        /* Full-bleed cross-fading media layers */
+        .scene-media {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 0.65s ease, transform 1.2s ease-out;
+            filter: brightness(0.68);
         }
 
-        .zoom-date {
+        .scene-media.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .scene-vignette {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(5, 5, 8, 0.75) 0%,
+                rgba(5, 5, 8, 0.1) 35%,
+                rgba(5, 5, 8, 0.55) 68%,
+                rgba(5, 5, 8, 0.98) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Top Chapter Pill Indicator */
+        .scene-indicator {
+            position: absolute;
+            top: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+            background: rgba(10, 10, 15, 0.55);
+            backdrop-filter: blur(12px);
+            padding: 8px 14px;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .scene-dot {
+            width: 22px;
+            height: 3px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.22);
+            transition: background 0.35s ease, width 0.35s ease;
+        }
+
+        .scene-dot.active {
+            width: 34px;
+            background: #f6e58d;
+        }
+
+        /* Bottom Caption Stage */
+        .scene-captions {
+            position: relative;
+            z-index: 10;
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px 54px;
+            min-height: 230px;
+        }
+
+        .caption-block {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 54px;
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .caption-block.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .cap-date {
             font-size: 0.68rem;
             letter-spacing: 3.5px;
             text-transform: uppercase;
             color: #f6e58d;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
-        .zoom-title {
+        .cap-title {
             font-family: 'Caveat', cursive;
-            font-size: 2.2rem;
+            font-size: 2.9rem;
             color: #fff;
-            line-height: 1.1;
-            margin-bottom: 8px;
+            line-height: 1.05;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
         }
 
-        .zoom-caption {
-            font-size: 0.9rem;
-            line-height: 1.65;
-            color: #dcdcdc;
+        .cap-text {
+            font-size: 0.96rem;
+            line-height: 1.72;
+            color: rgba(255, 255, 255, 0.88);
             font-weight: 300;
-            margin-bottom: 18px;
         }
 
-        .close-zoom-btn {
+        /* =========================================================
+           ACT 3: FULL-BLEED VIDEO EXPANSION + LINE-BY-LINE LETTER
+           ========================================================= */
+        .finale-section {
+            position: relative;
+            z-index: 15;
+            background: #050508;
+            padding: 40px 20px 100px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* Expanding Cinema Video Card */
+        .cinema-video-frame {
             width: 100%;
-            padding: 12px;
-            border-radius: 14px;
-            background: rgba(246, 229, 141, 0.14);
-            border: 1px solid rgba(246, 229, 141, 0.35);
+            height: 410px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid rgba(246, 229, 141, 0.28);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+            margin-bottom: 52px;
+            transform: scale(0.88);
+            opacity: 0.55;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+            position: relative;
+        }
+
+        .cinema-video-frame.expanded {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .cinema-video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay-tag {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(5, 5, 8, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(246, 229, 141, 0.3);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
             color: #f6e58d;
-            font-size: 0.82rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            cursor: pointer;
+        }
+
+        /* Line-by-Line Scroll-Lit Letter */
+        .letter-header {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .letter-header .badge {
+            display: inline-block;
+            font-size: 0.66rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #f6e58d;
+            border: 1px solid rgba(246, 229, 141, 0.3);
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 12px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.6rem;
+            color: #fff;
+            line-height: 0.95;
+        }
+
+        .scroll-letter-body {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(246, 229, 141, 0.2);
+            border-radius: 28px;
+            padding: 34px 24px;
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .scroll-letter-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 14%;
+            width: 72%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f6e58d, transparent);
+        }
+
+        .lit-line {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.22);
+            margin-bottom: 22px;
+            transition: color 0.55s ease, transform 0.55s ease, text-shadow 0.55s ease;
+            transform: translateY(6px);
+        }
+
+        .lit-line.illuminated {
+            color: #ffffff;
+            transform: translateY(0);
+            text-shadow: 0 2px 18px rgba(246, 229, 141, 0.16);
+        }
+
+        .lit-sign {
+            font-family: 'Caveat', cursive;
+            font-size: 2.6rem;
+            color: rgba(246, 229, 141, 0.25);
+            text-align: right;
+            margin-top: 14px;
+            transition: color 0.6s ease, transform 0.6s ease;
+            transform: translateY(8px);
+        }
+
+        .lit-sign.illuminated {
+            color: #f6e58d;
+            transform: translateY(0);
+        }
+
+        .next-milestone-pill {
+            margin-top: 38px;
+            text-align: center;
+            padding: 16px;
+            border-radius: 20px;
+            background: rgba(246, 229, 141, 0.06);
+            border: 1px solid rgba(246, 229, 141, 0.22);
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f6e58d;
         }
     </style>
 </head>
 <body>
-    <div class="ambient-bg"></div>
+    <div class="scroll-progress-bar" id="progress-bar"></div>
 
-    <div class="ch3-shell">
-        <div class="top-header">
-            <div class="quarter-badge">16.09 — 16.12 • 1/4 Year</div>
-            <h1>Chapter 03</h1>
-            <p>90 days in orbit around you.</p>
-        </div>
+    <!-- =========================================================
+         ACT 1: APPLE-STYLE SCROLL ZOOM PORTAL
+         ========================================================= -->
+    <section class="hero-scroll-track" id="hero-track">
+        <div class="hero-sticky">
+            <img src="photo12.jpg" class="hero-bg-photo" id="hero-photo" alt="90 Days">
+            <div class="hero-gradient-mask"></div>
 
-        <!-- 3D Touch-Physics Sphere -->
-        <div class="orbit-viewport" id="orbit-viewport">
-            <div class="orbit-core">
-                <span class="big-num">1/4</span>
-                <span class="sub-lbl">Year • 90 Days</span>
+            <div class="hero-centerpiece" id="hero-text">
+                <div class="hero-kicker">16.09.2026 — 16.12.2026</div>
+                <div class="hero-big-title">1/4 YEAR</div>
+                <div class="hero-script-sub">Chapter 03 • 90 Days of Us</div>
             </div>
-            <div class="sphere-stage" id="sphere-stage"></div>
+
+            <div class="scroll-cue" id="scroll-cue">
+                <span>Scroll Slowly</span>
+                <div class="scroll-cue-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 2: SCROLL-DRIVEN FULL-BLEED MEMORY CROSS-DISSOLVE
+         ========================================================= -->
+    <section class="timeline-scroll-track" id="timeline-track">
+        <div class="timeline-sticky">
+            <!-- Fullscreen Photos that dissolve as you scroll -->
+            <img src="photo1.jpg" class="scene-media active" id="scene-img-0" alt="Scene 1">
+            <img src="photo4.jpg" class="scene-media" id="scene-img-1" alt="Scene 2">
+            <img src="flowers.jpg" class="scene-media" id="scene-img-2" alt="Scene 3">
+            <img src="photo9.jpg" class="scene-media" id="scene-img-3" alt="Scene 4">
+            <div class="scene-vignette"></div>
+
+            <!-- Progress Dashes -->
+            <div class="scene-indicator">
+                <div class="scene-dot active" id="dot-0"></div>
+                <div class="scene-dot" id="dot-1"></div>
+                <div class="scene-dot" id="dot-2"></div>
+                <div class="scene-dot" id="dot-3"></div>
+            </div>
+
+            <!-- Synchronized Captions -->
+            <div class="scene-captions">
+                <div class="caption-block active" id="cap-0">
+                    <div class="cap-date">16.09.2026 • Day 01</div>
+                    <div class="cap-title">Where It All Began</div>
+                    <p class="cap-text">From crushing on you since Grade 10 to finally calling you mine—the exact moment everything changed.</p>
+                </div>
+
+                <div class="caption-block" id="cap-1">
+                    <div class="cap-date">Every Morning • Grade 12</div>
+                    <div class="cap-title">The Best Part of School</div>
+                    <p class="cap-text">Seeing your smile first thing in the morning turns even the most stressful days into my favorite memories.</p>
+                </div>
+
+                <div class="caption-block" id="cap-2">
+                    <div class="cap-date">2,160 Hours Together</div>
+                    <div class="cap-title">Closer Every Week</div>
+                    <p class="cap-text">90 days of inside jokes, quiet moments, and falling harder for you than I ever thought possible.</p>
+                </div>
+
+                <div class="caption-block" id="cap-3">
+                    <div class="cap-date">16.12.2026 • Quarter 01</div>
+                    <div class="cap-title">One Quarter Down</div>
+                    <p class="cap-text">Three whole months complete—closing our opening trilogy and stepping into what's next.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 3: EXPANDING VIDEO + SCROLL-ILLUMINATED LETTER
+         ========================================================= -->
+    <section class="finale-section">
+        <div class="cinema-video-frame" id="cinema-video">
+            <video src="video1.mp4" autoplay loop muted playsinline></video>
+            <div class="video-overlay-tag">90 Days • Core Memory</div>
         </div>
 
-        <div class="orbit-hint">
-            <i class="fa-solid fa-hand-pointer"></i> Drag to spin • Tap any memory
+        <div class="letter-header">
+            <div class="badge">Chapter 03 • Trilogy Finale</div>
+            <h2>For You, Lara</h2>
         </div>
 
-        <!-- 1/4 Year Letter -->
-        <div class="quarter-letter">
-            <div class="letter-kicker">Quarter 01 Complete • Next Stop: 1/2 Year</div>
-            <p>Happy 3 months yhabebteee ❤️ 90 days—a full quarter of a year since 16.09—and honestly every single month with you makes me more grateful that you're mine.</p>
-            <p>Even with all the Grade 12 pressure and busy days, just seeing you at school, laughing with you, and having you beside me makes everything feel effortless. You're my calm, my best friend, and my favorite person in this entire world.</p>
-            <p>This closes our first trilogy of chapters—and the next chapter unlocks at 1/2 a year. Until then, every single day with you is already my favorite story yrouhy.</p>
-            <div class="quarter-sign">Forever yours,<br>Mohamed</div>
+        <div class="scroll-letter-body">
+            <p class="lit-line">Happy 3 months yhabebteee ❤️ 90 days—a full quarter of a year since 16.09—and every single month with you makes me more grateful that you're mine.</p>
+            <p class="lit-line">Even with all the Grade 12 pressure and busy days, just seeing you at school, laughing with you, and having you beside me makes everything feel effortless.</p>
+            <p class="lit-line">You're my calm, my best friend, and my favorite person in this entire world.</p>
+            <p class="lit-line">This closes our first trilogy of chapters—and the next chapter unlocks at 1/2 a year. Until then, every day with you is already my favorite story yrouhy.</p>
+            <div class="lit-sign">Forever yours,<br>Mohamed</div>
         </div>
-    </div>
 
-    <!-- Memory Zoom Modal -->
-    <div class="zoom-modal" id="zoom-modal" onclick="closeZoomModal(event)">
-        <div class="zoom-card" onclick="event.stopPropagation()">
-            <div class="zoom-media" id="zoom-media"></div>
-            <div class="zoom-date" id="zoom-date">16.09.2026</div>
-            <div class="zoom-title" id="zoom-title">Memory</div>
-            <p class="zoom-caption" id="zoom-caption"></p>
-            <button class="close-zoom-btn" onclick="forceCloseZoom()">Return to Orbit</button>
+        <div class="next-milestone-pill">
+            Quarter 01 Complete • Next Chapter: 1/2 Year (16.03.2027)
         </div>
-    </div>
+    </section>
 
     <script>
-        /* =========================================================
-           3D FIBONACCI SPHERE TOUCH-PHYSICS ENGINE
-           ========================================================= */
-        const memories = [
-            { type: 'img', src: 'photo1.jpg', tag: '16.09', date: '16.09.2026 • Day 01', title: 'Where It Started', caption: 'The exact day crushing on you since Grade 10 finally became real life.' },
-            { type: 'video', src: 'video1.mp4', tag: 'Smile', date: 'Every Morning', title: 'My Favorite Smile', caption: 'Nothing beats walking into school and seeing you smile at me first thing in the morning.' },
-            { type: 'img', src: 'photo2.jpg', tag: 'Us', date: 'Month 01', title: 'Effortless', caption: 'Being with you immediately felt like the easiest, calmest part of my day.' },
-            { type: 'img', src: 'flowers.jpg', tag: 'Day 60', date: '16.11.2026', title: 'Two Months', caption: '60 days down, and every week with you just kept getting sweeter.' },
-            { type: 'img', src: 'photo4.jpg', tag: 'Chaos', date: 'Between Classes', title: 'Our Laughs', caption: 'No one makes me laugh the way you do—even on the longest school days.' },
-            { type: 'img', src: 'photo6.jpg', tag: 'Favorite', date: 'Quarter 01', title: 'My Safe Place', caption: 'No matter how stressful life gets, beside you is always where I want to be.' },
-            { type: 'img', src: 'photo9.jpg', tag: 'Memories', date: '90 Days', title: 'Every Detail', caption: 'Every small moment with you over these 3 months turned into a core memory.' },
-            { type: 'img', src: 'photo12.jpg', tag: '16.12', date: '16.12.2026 • 1/4 Year', title: '90 Days Complete', caption: 'One quarter of a year down—next stop, 1/2 year yhabebte.' }
-        ];
+        const progressBar = document.getElementById('progress-bar');
+        const heroTrack = document.getElementById('hero-track');
+        const heroText = document.getElementById('hero-text');
+        const heroPhoto = document.getElementById('hero-photo');
+        const scrollCue = document.getElementById('scroll-cue');
 
-        const stage = document.getElementById('sphere-stage');
-        const viewport = document.getElementById('orbit-viewport');
-        const radius = 138;
-        const nodes = [];
+        const timelineTrack = document.getElementById('timeline-track');
+        const sceneImgs = [0, 1, 2, 3].map(i => document.getElementById(`scene-img-${i}`));
+        const sceneCaps = [0, 1, 2, 3].map(i => document.getElementById(`cap-${i}`));
+        const sceneDots = [0, 1, 2, 3].map(i => document.getElementById(`dot-${i}`));
 
-        // Distribute points evenly on a 3D sphere using Golden Angle (Fibonacci lattice)
-        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-        memories.forEach((mem, i) => {
-            const y = 1 - (i / (memories.length - 1)) * 2;
-            const rAtY = Math.sqrt(1 - y * y);
-            const theta = goldenAngle * i;
+        const cinemaVideo = document.getElementById('cinema-video');
+        const litLines = document.querySelectorAll('.lit-line, .lit-sign');
 
-            const x = Math.cos(theta) * rAtY;
-            const z = Math.sin(theta) * rAtY;
+        let activeScene = 0;
 
-            const el = document.createElement('div');
-            el.className = 'orbit-node';
-            el.innerHTML = mem.type === 'video'
-                ? `<video src="${mem.src}" autoplay loop muted playsinline></video><div class="node-tag">${mem.tag}</div>`
-                : `<img src="${mem.src}" alt="${mem.tag}"><div class="node-tag">${mem.tag}</div>`;
+        function onScroll() {
+            const scrollTop = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = `${(scrollTop / maxScroll) * 100}%`;
 
-            el.addEventListener('click', () => {
-                if (!wasDragged) openMemory(i);
-            });
+            /* 1. Hero Sticky Portal Math */
+            const heroRect = heroTrack.getBoundingClientRect();
+            const heroTravel = heroTrack.offsetHeight - window.innerHeight;
+            if (heroTravel > 0) {
+                const heroProg = Math.min(1, Math.max(0, -heroRect.top / heroTravel));
+                // Scale up "1/4 YEAR" title as user scrolls & fade in background photo
+                const textScale = 1 + heroProg * 0.55;
+                const textOpacity = 1 - Math.max(0, (heroProg - 0.55) * 2.2);
+                heroText.style.transform = `scale(${textScale})`;
+                heroText.style.opacity = textOpacity;
 
-            stage.appendChild(el);
-            nodes.push({ el, x, y, z });
-        });
+                heroPhoto.style.opacity = Math.min(0.85, heroProg * 1.4);
+                heroPhoto.style.transform = `scale(${1.18 - heroProg * 0.18})`;
 
-        // Rotation & Inertia State
-        let rotX = -0.18;
-        let rotY = 0;
-        let velX = 0;
-        let velY = 0.006; // gentle idle spin
-        let isDragging = false;
-        let wasDragged = false;
-        let lastX = 0;
-        let lastY = 0;
-
-        function onPointerDown(x, y) {
-            isDragging = true;
-            wasDragged = false;
-            lastX = x;
-            lastY = y;
-            velX = 0;
-            velY = 0;
-        }
-
-        function onPointerMove(x, y) {
-            if (!isDragging) return;
-            const dx = x - lastX;
-            const dy = y - lastY;
-            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) wasDragged = true;
-
-            velY = dx * 0.0055;
-            velX = -dy * 0.0055;
-            rotY += velY;
-            rotX += velX;
-            lastX = x;
-            lastY = y;
-        }
-
-        function onPointerUp() {
-            isDragging = false;
-        }
-
-        viewport.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
-        window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
-        window.addEventListener('mouseup', onPointerUp);
-
-        viewport.addEventListener('touchstart', e => {
-            if (e.touches.length === 1) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        viewport.addEventListener('touchmove', e => {
-            if (e.touches.length === 1) {
-                e.preventDefault();
-                onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
-            }
-        }, { passive: false });
-        viewport.addEventListener('touchend', onPointerUp);
-
-        function renderSphere() {
-            if (!isDragging) {
-                rotY += velY;
-                rotX += velX;
-                // Smooth friction back toward gentle auto-rotation
-                velX *= 0.94;
-                velY = velY * 0.94 + 0.0045 * 0.06;
+                scrollCue.style.opacity = Math.max(0, 1 - heroProg * 5);
             }
 
-            const cosX = Math.cos(rotX);
-            const sinX = Math.sin(rotX);
-            const cosY = Math.cos(rotY);
-            const sinY = Math.sin(rotY);
+            /* 2. Timeline Cross-Dissolve Math */
+            const tlRect = timelineTrack.getBoundingClientRect();
+            const tlTravel = timelineTrack.offsetHeight - window.innerHeight;
+            if (tlTravel > 0 && tlRect.top <= 0 && tlRect.bottom >= window.innerHeight) {
+                const tlProg = Math.min(0.999, Math.max(0, -tlRect.top / tlTravel));
+                const nextScene = Math.floor(tlProg * 4);
+                if (nextScene !== activeScene) {
+                    activeScene = nextScene;
+                    sceneImgs.forEach((img, idx) => img.classList.toggle('active', idx === activeScene));
+                    sceneCaps.forEach((cap, idx) => cap.classList.toggle('active', idx === activeScene));
+                    sceneDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeScene));
+                }
+            }
 
-            nodes.forEach(node => {
-                // Rotate around Y axis
-                const x1 = node.x * cosY - node.z * sinY;
-                const z1 = node.z * cosY + node.x * sinY;
+            /* 3. Expanding Video & Line-by-Line Letter Illumination */
+            const vidRect = cinemaVideo.getBoundingClientRect();
+            if (vidRect.top < window.innerHeight * 0.8) {
+                cinemaVideo.classList.add('expanded');
+            }
 
-                // Rotate around X axis
-                const y2 = node.y * cosX - z1 * sinX;
-                const z2 = z1 * cosX + node.y * sinX;
-
-                const tx = x1 * radius;
-                const ty = y2 * radius;
-                const tz = z2 * radius;
-
-                // Depth scale, opacity & z-index sorting
-                const depthRatio = (z2 + 1) / 2; // 0 (back) to 1 (front)
-                const scale = 0.58 + depthRatio * 0.54;
-                const opacity = 0.28 + depthRatio * 0.72;
-
-                node.el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) scale(${scale})`;
-                node.el.style.opacity = opacity.toFixed(2);
-                node.el.style.zIndex = Math.round(depthRatio * 100);
-                node.el.style.filter = depthRatio < 0.35 ? 'blur(1.5px)' : 'none';
+            const triggerPoint = window.innerHeight * 0.72;
+            litLines.forEach(line => {
+                const rect = line.getBoundingClientRect();
+                if (rect.top < triggerPoint) {
+                    line.classList.add('illuminated');
+                } else {
+                    line.classList.remove('illuminated');
+                }
             });
-
-            requestAnimationFrame(renderSphere);
-        }
-        renderSphere();
-
-        /* Modal Controls */
-        function openMemory(index) {
-            const m = memories[index];
-            const box = document.getElementById('zoom-media');
-            box.innerHTML = m.type === 'video'
-                ? `<video src="${m.src}" autoplay loop muted playsinline></video>`
-                : `<img src="${m.src}" alt="${m.title}">`;
-
-            document.getElementById('zoom-date').innerText = m.date;
-            document.getElementById('zoom-title').innerText = m.title;
-            document.getElementById('zoom-caption').innerText = m.caption;
-            document.getElementById('zoom-modal').classList.add('open');
         }
 
-        function closeZoomModal(e) {
-            if (e.target.id === 'zoom-modal') forceCloseZoom();
-        }
-
-        function forceCloseZoom() {
-            document.getElementById('zoom-modal').classList.remove('open');
-            document.getElementById('zoom-media').innerHTML = '';
-        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
     </script>
 </body>
 </html>
